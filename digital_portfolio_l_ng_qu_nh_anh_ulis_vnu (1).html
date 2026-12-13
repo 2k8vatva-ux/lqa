@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Portfolio | Lương Quỳnh Anh – ULIS VNU</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            ivory: '#F8FAFC',
+            navy: '#0F172A',
+            academic: '#2563EB',
+            tealsoft: '#0D9488',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Custom Glassmorphism & Animations */
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+    .glass-nav {
+      background: rgba(248, 250, 252, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .dark .glass-nav {
+      background: rgba(15, 23, 42, 0.84);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .dark .glass-card {
+      background: rgba(30, 41, 59, 0.78);
+    }
+
+    /* Multi-Page View Transitions */
+    .page-section {
+      display: none;
+      animation: pageFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .page-section.active-page {
+      display: block;
+    }
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Subtle Hover & Glow for Project Cards */
+    .project-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 20px 35px -12px rgba(37, 99, 235, 0.16), 0 0 0 1px rgba(59, 130, 246, 0.4);
+    }
+    .dark .project-card:hover {
+      box-shadow: 0 20px 35px -12px rgba(59, 130, 246, 0.24), 0 0 0 1px rgba(96, 165, 250, 0.35);
+    }
+
+    /* Typing cursor */
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 1s step-end infinite;
+      margin-left: 2px;
+      color: #2563EB;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(37, 99, 235, 0.65);
+    }
+
+    /* Print / Save PDF Optimization */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .page-section {
+        display: block !important;
+        opacity: 1 !important;
+        page-break-after: always;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      #projectModal {
+        position: static !important;
+        background: none !important;
+        padding: 0 !important;
+      }
+      .glass-card, .project-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
+
+    /* Drag & Drop highlight */
+    .drop-active {
+      border-color: #2563EB !important;
+      background-color: rgba(37, 99, 235, 0.08) !important;
+    }
+
+    /* Distinctive Academic Blue & Teal Animated Mesh & Dot-Grid Background */
+    .bg-mesh-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.16), transparent 44%),
+        radial-gradient(circle at 88% 15%, rgba(20, 184, 166, 0.15), transparent 42%),
+        radial-gradient(circle at 75% 82%, rgba(99, 102, 241, 0.14), transparent 45%),
+        radial-gradient(circle at 18% 85%, rgba(56, 189, 248, 0.14), transparent 44%),
+        #F8FAFC;
+    }
+    .dark .bg-mesh-canvas {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.22), transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(13, 148, 136, 0.18), transparent 42%),
+        radial-gradient(circle at 75% 82%, rgba(79, 70, 229, 0.18), transparent 46%),
+        radial-gradient(circle at 18% 85%, rgba(14, 165, 233, 0.15), transparent 44%),
+        #0B1120;
+    }
+
+    .bg-dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(37, 99, 235, 0.13) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
+    }
+    .dark .bg-dot-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.15) 1px, transparent 1px);
+    }
+
+    .mesh-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(72px);
+      opacity: 0.55;
+      will-change: transform;
+    }
+    .mesh-orb-1 {
+      width: 28rem;
+      height: 28rem;
+      top: -6rem;
+      left: -6rem;
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.42), rgba(45, 212, 191, 0.28));
+      animation: floatOrbA 18s ease-in-out infinite alternate;
+    }
+    .mesh-orb-2 {
+      width: 24rem;
+      height: 24rem;
+      top: 28%;
+      right: -6rem;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.32), rgba(129, 140, 248, 0.32));
+      animation: floatOrbB 22s ease-in-out infinite alternate;
+    }
+    .mesh-orb-3 {
+      width: 26rem;
+      height: 26rem;
+      bottom: -8rem;
+      left: 30%;
+      background: linear-gradient(135deg, rgba(147, 197, 253, 0.4), rgba(165, 180, 252, 0.35));
+      animation: floatOrbA 25s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatOrbA {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, 35px) scale(1.08); }
+    }
+    @keyframes floatOrbB {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-40px, 45px) scale(1.1); }
+    }
+  </style>
+</head>
+<body class="bg-transparent text-navy dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300 relative min-h-screen">
+
+  <!-- Distinctive Animated Mesh & Dot-Grid Background -->
+  <div class="bg-mesh-canvas no-print" aria-hidden="true">
+    <div class="mesh-orb mesh-orb-1"></div>
+    <div class="mesh-orb mesh-orb-2"></div>
+    <div class="mesh-orb mesh-orb-3"></div>
+    <div class="bg-dot-grid"></div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scrollProgress" class="no-print fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500 z-50 transition-all duration-75" style="width: 0%"></div>
+
+  <!-- Floating Portfolio Action Toolbar (Chế độ chèn ảnh / Xuất HTML / In PDF) -->
+  <div id="floatingToolbar" class="no-print fixed bottom-6 left-4 sm:left-6 z-40 flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-xl max-w-[calc(100vw-5.5rem)]">
+    <button id="toggleEditModeBtn" onclick="toggleEditMode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-academic text-white hover:bg-blue-700 transition-all">
+      <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+      <span id="editModeLabel">Chế độ chèn ảnh: BẬT</span>
+    </button>
+    <button onclick="exportStandaloneHTML()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition-all" title="Đóng gói toàn bộ trang web cùng ảnh gốc thành 1 file index.html">
+      <i data-lucide="download" class="w-3.5 h-3.5"></i>
+      <span class="hidden sm:inline">Xuất index.html (Kèm ảnh)</span>
+      <span class="sm:hidden">Xuất HTML</span>
+    </button>
+    <span id="uploadedCountBadge" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-academic dark:text-blue-300">0 ảnh</span>
+    <button onclick="document.getElementById('floatingToolbar').classList.add('hidden')" title="Ẩn thanh công cụ" class="p-1.5 rounded-lg text-slate-400 hover:text-academic dark:hover:text-blue-300">
+      <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="no-print fixed top-20 right-4 z-[70] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-navy dark:bg-slate-800 text-white text-xs sm:text-sm font-medium shadow-xl border border-slate-700">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Lightbox Modal (Phóng to ảnh chụp màn hình gốc) -->
+  <div id="lightboxModal" onclick="closeLightbox()" class="no-print fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 sm:p-8">
+    <button onclick="closeLightbox()" aria-label="Đóng ảnh" class="absolute top-4 right-4 p-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <div onclick="event.stopPropagation()" class="max-w-6xl max-h-[90vh] flex flex-col items-center gap-3">
+      <img id="lightboxImg" src="" alt="Ảnh minh chứng phóng to" class="max-w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl border border-white/15 bg-slate-900" />
+      <p id="lightboxCaption" class="text-xs sm:text-sm text-slate-200 font-medium text-center bg-slate-900/80 px-4 py-2 rounded-xl border border-white/10"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NAVIGATION BAR
+  ========================================================== -->
+  <header class="no-print sticky top-0 z-40 glass-nav border-b border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <button onclick="switchPage('home')" class="flex items-center gap-2.5 group text-left">
+        <!-- ULIS Crest Logo (Tự nhận file ULIS-logo-ko-nen-2023.png nếu có, mặc định dùng huy hiệu vector ULIS sắc nét) -->
+        <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700 p-1 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0 overflow-hidden">
+          <img id="ulisLogoImg" src="" alt="Logo ULIS" class="hidden w-full h-full object-contain" />
+          <svg id="ulisLogoSvg" viewBox="0 0 120 135" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo ULIS">
+            <path d="M60 4 L110 20 V68 C110 96 86 116 60 126 C34 116 10 96 10 68 V20 Z" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="3"/>
+            <path d="M60 9 L105 23 V67 C105 92 83 110 60 120 C37 110 15 92 15 67 V23 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+            <!-- Stylized Lac Bird -->
+            <path d="M26 52 L54 49 L68 35 L95 27 L72 41 L64 56 L42 62 L26 60 Z" fill="#FFFFFF"/>
+            <path d="M46 49 L44 33 L56 35 L58 48 Z" fill="#FFFFFF"/>
+            <!-- Three Stars -->
+            <circle cx="84" cy="43" r="2.6" fill="#FFFFFF"/>
+            <circle cx="78" cy="53" r="2.6" fill="#FFFFFF"/>
+            <circle cx="90" cy="53" r="2.6" fill="#FFFFFF"/>
+            <!-- Mountain Peaks -->
+            <polyline points="15,82 40,68 50,74 60,64 70,74 80,68 105,82" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- ULIS Text -->
+            <text x="60" y="96" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="18" letter-spacing="1.5">ULIS</text>
+            <!-- Opportunitas Ribbon -->
+            <path d="M12 104 Q60 122 108 104 L104 118 Q60 134 16 118 Z" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.2"/>
+            <text x="60" y="118" text-anchor="middle" fill="#1E3A8A" font-family="sans-serif" font-weight="800" font-size="8.2" letter-spacing="0.4">OPPORTUNITAS</text>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <p class="font-bold text-sm text-navy dark:text-white group-hover:text-academic dark:group-hover:text-blue-400 transition-colors">Lương Quỳnh Anh</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">ULIS – VNU • E29BRT</p>
+        </div>
+      </button>
+
+      <!-- Desktop Multi-Page Menu -->
+      <nav class="hidden md:flex items-center gap-1.5">
+        <button onclick="switchPage('home')" data-page="home" class="nav-page-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">Giới thiệu</button>
+        <button onclick="switchPage('projects')" data-page="projects" class="nav-page-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">Dự án</button>
+        <button onclick="switchPage('summary')" data-page="summary" class="nav-page-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">Tổng kết</button>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-50 dark:bg-blue-950/50 text-academic dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i> In / Lưu PDF
+        </button>
+        <button id="themeToggle" aria-label="Chuyển chế độ Sáng/Tối" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+        <button id="mobileMenuBtn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 px-4 py-3 space-y-1.5">
+      <button onclick="switchPage('home')" data-page="home" class="mobile-nav-link nav-page-btn w-full text-left block px-3.5 py-2.5 rounded-xl text-sm font-semibold">Giới thiệu</button>
+      <button onclick="switchPage('projects')" data-page="projects" class="mobile-nav-link nav-page-btn w-full text-left block px-3.5 py-2.5 rounded-xl text-sm font-semibold">Dự án</button>
+      <button onclick="switchPage('summary')" data-page="summary" class="mobile-nav-link nav-page-btn w-full text-left block px-3.5 py-2.5 rounded-xl text-sm font-semibold">Tổng kết</button>
+      <button onclick="window.print()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-academic dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-slate-800 flex items-center gap-2">
+        <i data-lucide="printer" class="w-4 h-4"></i> In / Lưu PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT (3-PAGE ARCHITECTURE: GIỚI THIỆU • DỰ ÁN • TỔNG KẾT)
+  ========================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 min-h-[75vh]">
+
+    <!-- =======================================================
+         PAGE 1: GIỚI THIỆU (HOME + HỒ SƠ CÁ NHÂN)
+    ======================================================== -->
+    <section id="page-home" class="page-section active-page pt-10 sm:pt-14 pb-10">
+      <div class="relative rounded-[2rem] p-6 sm:p-10 lg:p-12 overflow-hidden glass-card border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none">
+        <!-- Decorative Blurs -->
+        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue-400/20 dark:bg-blue-600/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-teal-400/20 dark:bg-teal-600/15 blur-3xl"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/70 text-xs font-semibold text-academic dark:text-blue-300">
+              <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+              <span>Digital Portfolio • Nhập môn Công nghệ số & Ứng dụng AI</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy dark:text-white leading-tight">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-600 to-teal-500 dark:from-blue-400 dark:to-teal-300">Lương Quỳnh Anh</span>
+            </h1>
+
+            <p class="text-sm sm:text-base font-medium text-academic dark:text-blue-300 min-h-[24px]">
+              <span id="typingText" class="typing-cursor"></span>
+            </p>
+
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Sinh viên ngành <strong>Ngôn ngữ Anh</strong> tại <strong>Trường Đại học Ngoại ngữ – ĐHQGHN (ULIS - VNU)</strong>. Portfolio này hệ thống hóa hành trình rèn luyện năng lực số của mình qua các bài tập thực hành cốt lõi: từ quản lý dữ liệu, thẩm định nguồn học thuật chuẩn Harvard, kỹ thuật Prompt Engineering, làm việc nhóm trực tuyến cho đến sáng tạo nội dung và sử dụng AI có trách nhiệm.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="switchPage('projects')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white text-sm font-semibold shadow-lg shadow-blue-600/25 transition-all">
+                <i data-lucide="folder-kanban" class="w-4 h-4"></i> Khám phá 6 Bài tập Dự án
+              </button>
+              <button onclick="document.getElementById('about-details').scrollIntoView({ behavior: 'smooth' })" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-navy dark:text-white text-sm font-semibold border border-slate-200 dark:border-slate-700 transition-all">
+                <i data-lucide="user-round" class="w-4 h-4 text-academic"></i> Hồ sơ cá nhân
+              </button>
+            </div>
+          </div>
+
+          <!-- Student Profile Card -->
+          <div class="lg:col-span-5">
+            <div class="max-w-md mx-auto lg:max-w-none rounded-3xl p-5 sm:p-6 bg-white/95 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-700/80 shadow-lg shadow-slate-200/60 dark:shadow-none space-y-4">
+              <!-- Balanced Permanent Profile Portrait Photo -->
+              <div
+                id="profileAvatarDropzone"
+                ondragover="event.preventDefault(); this.classList.add('drop-active')"
+                ondragleave="this.classList.remove('drop-active')"
+                ondrop="handleAvatarDrop(event)"
+                class="relative group rounded-2xl overflow-hidden border border-slate-200/90 dark:border-slate-700 ring-1 ring-inset ring-black/5 dark:ring-white/5 bg-gradient-to-br from-blue-50 via-slate-50 to-teal-50 dark:from-slate-800 dark:to-slate-900 aspect-[4/3] w-full flex items-center justify-center shadow-inner"
+              >
+                <img id="profileAvatarImg" src="" alt="Ảnh chân dung Lương Quỳnh Anh" class="hidden w-full h-full object-cover object-[50%_28%] cursor-zoom-in transition-transform duration-500 group-hover:scale-105" onclick="openAvatarLightbox()" />
+                <div id="profileAvatarPlaceholder" onclick="document.getElementById('profileAvatarInput').click()" class="cursor-pointer flex flex-col items-center justify-center text-center p-5 w-full h-full">
+                  <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 via-sky-500 to-teal-500 text-white font-serif font-bold text-2xl flex items-center justify-center shadow-md mb-2.5">
+                    QA
+                  </div>
+                  <p class="text-sm font-bold text-navy dark:text-white">Ảnh chân dung cố định</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-[240px]">Nhấp vào đây, kéo-thả hoặc nhấn <kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-700 font-mono text-[10px]">Ctrl+V</kbd> để chèn ảnh</p>
+                </div>
+                <label id="profileAvatarLabel" class="no-print cursor-pointer absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy/85 hover:bg-academic text-white text-xs font-semibold shadow-lg backdrop-blur-sm transition-all">
+                  <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                  <span id="profileAvatarBtnText">Chọn ảnh Profile</span>
+                  <input id="profileAvatarInput" type="file" accept="image/*" class="hidden" onchange="handleAvatarSelected(this.files[0])" />
+                </label>
+              </div>
+
+              <div class="text-center pt-0.5">
+                <h2 class="font-bold text-lg sm:text-xl text-navy dark:text-white">Lương Quỳnh Anh</h2>
+                <p class="text-xs sm:text-sm text-academic dark:text-blue-400 font-semibold">Ngành Ngôn ngữ Anh • ULIS – VNU</p>
+              </div>
+              <div class="space-y-2 text-xs sm:text-sm pt-2.5 border-t border-slate-100 dark:border-slate-800">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-500 dark:text-slate-400">Mã sinh viên</span>
+                  <span class="font-bold text-navy dark:text-white">26040347</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-500 dark:text-slate-400">Lớp / Khóa</span>
+                  <span class="font-bold text-navy dark:text-white">E29BRT – QH2026</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-500 dark:text-slate-400">Trường</span>
+                  <span class="font-bold text-academic dark:text-blue-400">ULIS – VNU</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hồ sơ cá nhân chi tiết (Gộp chung vào trang Giới thiệu) -->
+      <div id="about-details" class="space-y-6 mt-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-academic dark:text-blue-400">Trang 1 • Giới thiệu</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-1">
+              Đôi nét về Lương Quỳnh Anh
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Sinh viên ngành Ngôn ngữ Anh • Lớp E29BRT – QH2026 • ULIS - VNU</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- 1. Giới thiệu bản thân -->
+          <div class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 lg:col-span-2">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-2xl bg-blue-100 dark:bg-blue-900/50 text-academic dark:text-blue-300 flex items-center justify-center shrink-0">
+                <i data-lucide="user-round" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-navy dark:text-white">Giới thiệu bản thân</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Mình là <strong>Lương Quỳnh Anh</strong>, sinh viên năm nhất lớp <strong>E29BRT – QH2026</strong> ngành <strong>Ngôn ngữ Anh</strong> tại <strong>Trường Đại học Ngoại ngữ – ĐHQGHN (ULIS - VNU)</strong>. Mình là người yêu thích sự chỉn chu trong ngôn từ, thích khám phá cách công nghệ hiện đại kết nối với giáo dục ngoại ngữ và luôn tìm kiếm những phương pháp học tập chủ động, khoa học.
+            </p>
+          </div>
+
+          <!-- 2. Con đường theo đuổi -->
+          <div class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-2xl bg-teal-100 dark:bg-teal-900/50 text-teal-600 dark:text-teal-300 flex items-center justify-center shrink-0">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-navy dark:text-white">Con đường theo đuổi</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Gắn bó với <strong>Ngôn ngữ Anh, giảng dạy tiếng Anh hiện đại (TESOL/TBLT)</strong> và truyền thông học thuật – kết hợp tư duy ngôn ngữ với năng lực công nghệ số để tạo ra các sản phẩm giáo dục & nội dung có giá trị.
+            </p>
+          </div>
+
+          <!-- 3. Nhịp học theo đuổi -->
+          <div class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-2xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+                <i data-lucide="clock-3" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-navy dark:text-white">Nhịp học theo đuổi</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Chậm rãi nhưng chắc chắn – học đi đôi với thực hành.</strong> Mình ưu tiên chia nhỏ mục tiêu theo từng khung giờ cố định, ghi chép có hệ thống, tự phản biện kiến thức trước khi nhờ công cụ số hỗ trợ mở rộng góc nhìn.
+            </p>
+          </div>
+
+          <!-- 4. Kĩ năng đang rèn luyện -->
+          <div class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-2xl bg-violet-100 dark:bg-violet-900/50 text-violet-600 dark:text-violet-300 flex items-center justify-center shrink-0">
+                <i data-lucide="wrench" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-navy dark:text-white">Kĩ năng đang rèn luyện</h3>
+            </div>
+            <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+              <li>• Đọc – thẩm định tài liệu học thuật & trích dẫn Harvard.</li>
+              <li>• Kỹ thuật <strong>Prompt Engineering</strong> & kiểm chứng đầu ra AI.</li>
+              <li>• Điều phối dự án nhóm trực tuyến & thiết kế nội dung trực quan.</li>
+            </ul>
+          </div>
+
+          <!-- 5. Điểm mạnh muốn phát huy -->
+          <div class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-2xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-navy dark:text-white">Điểm mạnh muốn phát huy</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Khả năng <strong>biên soạn nội dung mạch lạc</strong>, tổ chức tệp tin và công việc khoa học, tinh thần trách nhiệm cao với deadline nhóm và sự cẩn trọng trong việc kiểm tra độ chính xác của thông tin.
+            </p>
+          </div>
+
+          <!-- 6. Mục tiêu trước mắt -->
+          <div class="glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shrink-0">
+                <i data-lucide="target" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-navy dark:text-white">Mục tiêu trước mắt</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Hoàn thành xuất sắc học phần <em>Nhập môn Công nghệ số & Ứng dụng AI</em>, nâng cao năng lực tiếng Anh học thuật năm nhất và áp dụng thành thạo bộ nguyên tắc sử dụng AI có trách nhiệm vào mọi bài nghiên cứu sắp tới.
+            </p>
+          </div>
+
+          <!-- 7. Tại sao lại làm Portfolio -->
+          <div class="glass-card rounded-3xl p-6 border border-blue-200/80 dark:border-blue-800/70 bg-gradient-to-br from-blue-50/85 to-teal-50/75 dark:from-blue-950/40 dark:to-teal-950/30 md:col-span-2">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-navy dark:text-white">Tại sao mình xây dựng Digital Portfolio này?</h3>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Portfolio không chỉ là sản phẩm tổng kết môn học mà còn là <strong>"cuốn nhật ký năng lực số"</strong> lưu giữ trọn vẹn quá trình học tập của mình qua 6 bài tập thực hành. Việc hệ thống hóa sản phẩm, minh chứng ảnh chụp màn hình và bài học rút ra trên một nền tảng web trực quan giúp mình nhìn rõ sự tiến bộ của bản thân, dễ dàng chia sẻ với giảng viên và tạo nền móng cho hồ sơ cá nhân chuyên nghiệp trong tương lai.
+            </p>
+          </div>
+        </div>
+
+        <!-- Page Navigation Footer -->
+        <div class="no-print flex items-center justify-end pt-6 border-t border-slate-200/70 dark:border-slate-800">
+          <button onclick="switchPage('projects')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-600/20 transition-all">
+            Tiếp: Dự án (6 Bài tập) <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 2: DỰ ÁN (PROJECTS)
+    ======================================================== -->
+    <section id="page-projects" class="page-section pt-10 sm:pt-14 pb-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-academic dark:text-blue-400">Trang 2 • Dự án</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-1">
+            Hệ thống 6 Bài tập Thực hành
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md">
+          Nhấp vào từng thẻ bên dưới để xem báo cáo chi tiết, bảng phân tích tương tác và chèn/phóng to các ảnh chụp màn hình gốc.
+        </p>
+      </div>
+
+      <!-- 6 Project Cards Grid (Populated by JS) -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Page Navigation Footer -->
+      <div class="no-print flex items-center justify-between pt-8 mt-8 border-t border-slate-200/70 dark:border-slate-800">
+        <button onclick="switchPage('home')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Trước: Giới thiệu
+        </button>
+        <button onclick="switchPage('summary')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-600/20 transition-all">
+          Tiếp: Tổng kết <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 3: TỔNG KẾT & CHIÊM NGHIỆM (SUMMARY)
+    ======================================================== -->
+    <section id="page-summary" class="page-section pt-10 sm:pt-14 pb-10">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-academic dark:text-blue-400">Trang 3 • Tổng kết</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-1">
+          Tổng kết hành trình xây dựng Portfolio
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Personal Reflection -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 space-y-5">
+          <h3 class="font-bold text-lg text-navy dark:text-white flex items-center gap-2">
+            <i data-lucide="feather" class="w-5 h-5 text-academic"></i> Trải nghiệm & Cảm nhận cá nhân
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Quá trình hoàn thiện 6 bài tập và tổng hợp thành Digital Portfolio đã giúp mình chuyển từ việc sử dụng công nghệ theo thói quen sang tư duy làm việc số có hệ thống. Mỗi bài tập đều kết nối chặt chẽ với nhau: từ cách sắp xếp tệp tin gọn gàng ở Bài 1, tìm kiếm & đánh giá nguồn học thuật TBLT chuẩn Harvard ở Bài 2, cho đến việc làm chủ nghệ thuật đặt câu lệnh ở Bài 3 và điều phối dự án nhóm E29BRT ở Bài 4.
+          </p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Đặc biệt, qua Bài 5 và Bài 6, mình nhận ra rằng sức mạnh của AI tạo sinh chỉ thực sự phát huy khi đi cùng <strong>tư duy phản biện, khả năng kiểm chứng thông tin và sự minh bạch về liêm chính học thuật</strong>. Công nghệ hỗ trợ tăng tốc, nhưng con người luôn là chủ thể chịu trách nhiệm cuối cùng cho chất lượng tri thức.
+          </p>
+
+          <!-- 6 Core Skills Learned -->
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Các kỹ năng cốt lõi đã tiếp thu</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 shrink-0"></i> Quản trị thư mục & tệp tin khoa học</div>
+              <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 shrink-0"></i> Thẩm định nguồn & trích dẫn Harvard</div>
+              <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 shrink-0"></i> Kỹ thuật Prompt Engineering nâng cao</div>
+              <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 shrink-0"></i> Hợp tác nhóm đa nền tảng trực tuyến</div>
+              <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 shrink-0"></i> Sáng tạo Infographic phối hợp 3 AI</div>
+              <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-600 shrink-0"></i> Thực hành đạo đức & liêm chính AI</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlights & Challenges -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="glass-card rounded-3xl p-6 border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/25">
+            <h3 class="font-bold text-base text-emerald-800 dark:text-emerald-300 mb-2.5 flex items-center gap-2">
+              <i data-lucide="award" class="w-4 h-4"></i> Điểm tâm đắc nhất
+            </h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              <li>• Xây dựng được bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên đối chiếu chính sách UEH & Đại học Hoa Sen.</li>
+              <li>• Phối hợp mượt mà ChatGPT – DALL-E – Canva AI để hoàn thiện Infographic <em>AI in Student Life</em> có tính thẩm mỹ cao.</li>
+              <li>• Toàn bộ minh chứng ảnh chụp màn hình gốc được sắp xếp mạch lạc, dễ kiểm chứng và có thể xuất bản thành trang web hoàn chỉnh.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 border border-amber-200/80 dark:border-amber-800/60 bg-amber-50/50 dark:bg-amber-950/25">
+            <h3 class="font-bold text-base text-amber-800 dark:text-amber-300 mb-2.5 flex items-center gap-2">
+              <i data-lucide="mountain" class="w-4 h-4"></i> Thách thức & Cách vượt qua
+            </h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              <li>• <strong>Khối lượng minh chứng lớn:</strong> Cần chuẩn hóa quy tắc đặt tên tệp và phân loại ảnh theo từng bước để tránh thất lạc.</li>
+              <li>• <strong>Kiểm chứng đầu ra AI:</strong> Luôn đối chiếu tài liệu học thuật với nguồn gốc (Google Scholar, văn bản QĐ chính thức) thay vì tin tuyệt đối vào AI.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page Navigation Footer -->
+      <div class="no-print flex items-center justify-between pt-8 mt-8 border-t border-slate-200/70 dark:border-slate-800">
+        <button onclick="switchPage('projects')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Trước: Dự án
+        </button>
+        <button onclick="switchPage('home')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-600/20 transition-all">
+          Về trang Giới thiệu <i data-lucide="home" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white/65 dark:bg-slate-900/60 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <p>© 2026 <strong>Lương Quỳnh Anh</strong> (MSSV: 26040347 • Lớp E29BRT – QH2026 • ULIS – VNU).</p>
+      <p class="text-xs">Học phần: Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" aria-label="Lên đầu trang" class="no-print fixed bottom-6 right-5 z-40 p-3 rounded-2xl bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white shadow-lg shadow-blue-600/30 opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- =========================================================
+       PROJECT DETAIL MODAL
+  ========================================================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-2 sm:p-5">
+    <div class="w-full max-w-5xl max-h-[92vh] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-start justify-between gap-4 bg-slate-50/80 dark:bg-slate-900/90">
+        <div>
+          <span id="modalBadge" class="inline-block px-3.5 py-1 rounded-xl text-sm sm:text-base font-extrabold tracking-wide bg-gradient-to-r from-blue-600 to-teal-600 text-white shadow-sm mb-1.5"></span>
+          <h3 id="modalTitle" class="font-serif text-lg sm:text-xl font-bold text-navy dark:text-white leading-snug"></h3>
+        </div>
+        <button onclick="closeProjectModal()" aria-label="Đóng cửa sổ" class="no-print p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Quick Project Tabs -->
+      <div id="modalTabs" class="no-print px-5 sm:px-6 py-2.5 border-b border-slate-200/80 dark:border-slate-800 flex items-center gap-2 overflow-x-auto bg-white dark:bg-slate-900"></div>
+
+      <!-- Modal Scrollable Body -->
+      <div id="modalBody" class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1"></div>
+
+      <!-- Modal Footer -->
+      <div class="no-print px-5 sm:px-6 py-3.5 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-900/90">
+        <button onclick="navigateProject(-1)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i> Bài trước
+        </button>
+        <span id="modalCounter" class="text-xs font-bold text-slate-500 dark:text-slate-400"></span>
+        <button onclick="navigateProject(1)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white transition-colors">
+          Bài tiếp <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION SCRIPT
+  ========================================================== -->
+  <!-- Embedded Screenshots Data (Tự động điền khi xuất file index.html độc lập) -->
+  <script id="embedded-screenshots-data" type="application/json">{}</script>
+
+  <script>
+    // =========================================
+    // 0. SCREENSHOT STORAGE (INDEXEDDB + EMBEDDED)
+    // =========================================
+    const DB_NAME = 'QuynhAnhPortfolioDB';
+    const STORE_NAME = 'screenshots';
+    const TOTAL_SLOTS = 46;
+    let screenshotsCache = {};
+    let screenshotCaptions = {};
+    let editMode = true;
+    let currentProjectId = 1;
+    let currentTrustFilter = 'ALL';
+    let currentPromptTask = 1;
+
+    function escapeHtmlAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          resolve(null);
+          return;
+        }
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function dbGetAll() {
+      try {
+        const db = await openDB();
+        if (!db) return {};
+        return await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const result = {};
+          const cursorReq = store.openCursor();
+          cursorReq.onsuccess = (e) => {
+            const cursor = e.target.result;
+            if (cursor) {
+              result[cursor.key] = cursor.value;
+              cursor.continue();
+            } else {
+              resolve(result);
+            }
+          };
+          cursorReq.onerror = () => resolve({});
+        });
+      } catch {
+        return {};
+      }
+    }
+
+    async function dbPut(key, val) {
+      try {
+        const db = await openDB();
+        if (!db) return;
+        await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(val, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch {}
+    }
+
+    async function dbDelete(key) {
+      try {
+        const db = await openDB();
+        if (!db) return;
+        await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch {}
+    }
+
+    async function loadAllScreenshots() {
+      // 1. Load embedded JSON (for standalone exported HTML)
+      try {
+        const el = document.getElementById('embedded-screenshots-data');
+        if (el && el.textContent.trim()) {
+          const parsed = JSON.parse(el.textContent);
+          if (parsed && typeof parsed === 'object') {
+            screenshotsCache = { ...parsed };
+            if (Object.keys(parsed).length > 0 && window.location.protocol !== 'blob:') {
+              editMode = false;
+            }
+          }
+        }
+      } catch {}
+
+      // 2. Load from IndexedDB
+      const stored = await dbGetAll();
+      screenshotsCache = { ...screenshotsCache, ...stored };
+
+      // 3. Fallback avatar from localStorage
+      if (!screenshotsCache['profile_avatar']) {
+        try {
+          const savedAvatar = localStorage.getItem('qa_profile_avatar');
+          if (savedAvatar) screenshotsCache['profile_avatar'] = savedAvatar;
+        } catch {}
+      }
+
+      applyAvatarUI();
+      probeLocalAvatarFile();
+      probeLocalLogoFile();
+      updateEditModeUI();
+      updateUploadedCountBadge();
+    }
+
+    function probeLocalAvatarFile() {
+      if (screenshotsCache['profile_avatar']) return;
+      if (window.location.protocol === 'blob:' || window.location.protocol === 'about:') return;
+      const testImg = new Image();
+      testImg.onload = () => {
+        if (!screenshotsCache['profile_avatar']) {
+          screenshotsCache['profile_avatar'] = './avatar.jpg';
+          applyAvatarUI();
+        }
+      };
+      testImg.src = './avatar.jpg';
+    }
+
+    function probeLocalLogoFile() {
+      if (window.location.protocol === 'blob:' || window.location.protocol === 'about:') return;
+      const logoImg = document.getElementById('ulisLogoImg');
+      const logoSvg = document.getElementById('ulisLogoSvg');
+      if (!logoImg || !logoSvg) return;
+      const testImg = new Image();
+      testImg.onload = () => {
+        logoImg.src = './ULIS-logo-ko-nen-2023.png';
+        logoImg.classList.remove('hidden');
+        logoSvg.classList.add('hidden');
+      };
+      testImg.src = './ULIS-logo-ko-nen-2023.png';
+    }
+
+    function fileToDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function applyAvatarUI() {
+      const img = document.getElementById('profileAvatarImg');
+      const placeholder = document.getElementById('profileAvatarPlaceholder');
+      const label = document.getElementById('profileAvatarLabel');
+      const btnText = document.getElementById('profileAvatarBtnText');
+      if (!img || !placeholder) return;
+
+      const src = screenshotsCache['profile_avatar'];
+      if (src) {
+        img.src = src;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        if (label) {
+          if (editMode) {
+            label.classList.remove('hidden');
+            label.classList.add('opacity-0', 'group-hover:opacity-100');
+            if (btnText) btnText.textContent = 'Đổi ảnh';
+          } else {
+            label.classList.add('hidden');
+          }
+        }
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        if (label) {
+          label.classList.remove('hidden', 'opacity-0', 'group-hover:opacity-100');
+          if (btnText) btnText.textContent = 'Chọn ảnh Profile';
+        }
+      }
+    }
+
+    async function handleAvatarSelected(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      try {
+        const dataUrl = await fileToDataURL(file);
+        screenshotsCache['profile_avatar'] = dataUrl;
+        await dbPut('profile_avatar', dataUrl);
+        try { localStorage.setItem('qa_profile_avatar', dataUrl); } catch {}
+        applyAvatarUI();
+        showToast('Đã lưu ảnh chân dung cố định cho trang web!');
+      } catch {
+        showToast('Không thể đọc tệp ảnh, vui lòng thử lại.');
+      }
+    }
+
+    function handleAvatarDrop(e) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drop-active');
+      const file = e.dataTransfer?.files?.[0];
+      if (file) handleAvatarSelected(file);
+    }
+
+    function openAvatarLightbox() {
+      const src = screenshotsCache['profile_avatar'];
+      if (!src) return;
+      const modal = document.getElementById('lightboxModal');
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = 'Lương Quỳnh Anh – Sinh viên ngành Ngôn ngữ Anh (ULIS - VNU)';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // Paste image (Ctrl+V) on Home page to set Profile Avatar quickly
+    document.addEventListener('paste', (e) => {
+      const homeActive = document.getElementById('page-home')?.classList.contains('active-page');
+      const modalClosed = document.getElementById('projectModal')?.classList.contains('hidden');
+      if (!homeActive || !modalClosed) return;
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            handleAvatarSelected(file);
+            break;
+          }
+        }
+      }
+    });
+
+    async function saveScreenshot(slotId, file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      try {
+        const dataUrl = await fileToDataURL(file);
+        screenshotsCache[slotId] = dataUrl;
+        await dbPut(slotId, dataUrl);
+        updateUploadedCountBadge();
+        refreshCurrentModalView();
+        showToast('Đã chèn ảnh minh chứng thành công!');
+      } catch {
+        showToast('Lỗi khi tải ảnh, vui lòng thử lại.');
+      }
+    }
+
+    async function deleteScreenshot(slotId) {
+      delete screenshotsCache[slotId];
+      await dbDelete(slotId);
+      updateUploadedCountBadge();
+      refreshCurrentModalView();
+      showToast('Đã xóa ảnh khỏi khung minh chứng.');
+    }
+
+    async function handleBulkUpload(slotIds, fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const files = Array.from(fileList)
+        .filter(f => f.type.startsWith('image/'))
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+      const emptySlots = slotIds.filter(id => !screenshotsCache[id]);
+      const targets = emptySlots.length > 0 ? emptySlots : slotIds;
+      let count = 0;
+      for (let i = 0; i < Math.min(files.length, targets.length); i++) {
+        try {
+          const dataUrl = await fileToDataURL(files[i]);
+          screenshotsCache[targets[i]] = dataUrl;
+          await dbPut(targets[i], dataUrl);
+          count++;
+        } catch {}
+      }
+      updateUploadedCountBadge();
+      refreshCurrentModalView();
+      showToast(`Đã chèn nhanh ${count} ảnh minh chứng!`);
+    }
+
+    function refreshCurrentModalView() {
+      const modal = document.getElementById('projectModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        if (currentProjectId === 3) {
+          renderPromptTaskContent();
+        } else {
+          renderModalContent();
+        }
+      }
+    }
+
+    function toggleEditMode() {
+      editMode = !editMode;
+      updateEditModeUI();
+      applyAvatarUI();
+      refreshCurrentModalView();
+    }
+
+    function updateEditModeUI() {
+      const label = document.getElementById('editModeLabel');
+      const btn = document.getElementById('toggleEditModeBtn');
+      if (!label || !btn) return;
+      if (editMode) {
+        label.textContent = 'Chế độ chèn ảnh: BẬT';
+        btn.classList.remove('bg-slate-600', 'hover:bg-slate-700');
+        btn.classList.add('bg-academic', 'hover:bg-blue-700');
+      } else {
+        label.textContent = 'Chế độ chèn ảnh: TẮT';
+        btn.classList.remove('bg-academic', 'hover:bg-blue-700');
+        btn.classList.add('bg-slate-600', 'hover:bg-slate-700');
+      }
+    }
+
+    function updateUploadedCountBadge() {
+      const badge = document.getElementById('uploadedCountBadge');
+      if (!badge) return;
+      const count = Object.keys(screenshotsCache).filter(k => k !== 'profile_avatar').length;
+      badge.textContent = `${count}/${TOTAL_SLOTS} ảnh`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMessage');
+      if (!box || !text) return;
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 2800);
+    }
+
+    function openLightbox(slotId) {
+      const src = screenshotsCache[slotId];
+      if (!src) return;
+      const modal = document.getElementById('lightboxModal');
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = screenshotCaptions[slotId] || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function exportStandaloneHTML() {
+      const clone = document.documentElement.cloneNode(true);
+      const dataScript = clone.querySelector('#embedded-screenshots-data');
+      if (dataScript) {
+        dataScript.textContent = JSON.stringify(screenshotsCache);
+      }
+      const modal = clone.querySelector('#projectModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      const lb = clone.querySelector('#lightboxModal');
+      if (lb) {
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+      }
+      const htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất tệp index.html kèm toàn bộ ảnh đã chèn!');
+    }
+
+    function renderBulkUploadBar(slotIds, label) {
+      if (!editMode) return '';
+      const filled = slotIds.filter(id => Boolean(screenshotsCache[id])).length;
+      const idsAttr = escapeHtmlAttr(JSON.stringify(slotIds));
+      return `
+        <div class="no-print mb-4 flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-950/35 border border-blue-200/70 dark:border-blue-800/60">
+          <div class="text-xs text-slate-700 dark:text-slate-300">
+            <span class="font-bold text-academic dark:text-blue-300">${label}:</span> Đã chèn <strong>${filled}/${slotIds.length}</strong> ảnh minh chứng gốc.
+          </div>
+          <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-academic hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-sm">
+            <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Tải nhiều ảnh cùng lúc
+            <input type="file" accept="image/*" multiple class="hidden" onchange="handleBulkUpload(JSON.parse(this.dataset.slots), this.files)" data-slots="${idsAttr}" />
+          </label>
+        </div>
+      `;
+    }
+
+    function renderScreenshotSlot(slotId, caption, note = '') {
+      const imgSrc = screenshotsCache[slotId];
+      screenshotCaptions[slotId] = note ? `${caption} — ${note}` : caption;
+      const safeAlt = escapeHtmlAttr(caption);
+      const noteBlock = note
+        ? `<div class="mt-2 p-2.5 rounded-xl bg-blue-50/70 dark:bg-slate-800/90 border border-blue-100 dark:border-slate-700/80 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+             <span class="font-bold text-academic dark:text-blue-400">Note:</span> ${note}
+           </div>`
+        : '';
+
+      if (imgSrc) {
+        return `
+          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm flex flex-col">
+            <div class="relative group bg-slate-950/5 dark:bg-slate-950/60 aspect-video overflow-hidden flex items-center justify-center">
+              <img src="${imgSrc}" alt="${safeAlt}" class="w-full h-full object-contain cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]" onclick="openLightbox('${slotId}')" />
+              <div onclick="openLightbox('${slotId}')" class="no-print cursor-zoom-in absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center">
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded-xl bg-navy/85 text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg">
+                  <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> Phóng to
+                </span>
+              </div>
+              ${editMode ? `
+                <div class="no-print absolute top-2 right-2 flex items-center gap-1.5">
+                  <label class="cursor-pointer p-1.5 rounded-lg bg-navy/80 hover:bg-academic text-white text-xs shadow" title="Thay ảnh khác">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    <input type="file" accept="image/*" class="hidden" onchange="saveScreenshot('${slotId}', this.files[0])" />
+                  </label>
+                  <button onclick="deleteScreenshot('${slotId}')" class="p-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-700 text-white text-xs shadow" title="Xóa ảnh">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+            <div class="p-3 bg-slate-50/70 dark:bg-slate-900/90 border-t border-slate-100 dark:border-slate-800 flex-1">
+              <p class="text-xs font-semibold text-navy dark:text-slate-100">${caption}</p>
+              ${noteBlock}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div
+          ondragover="event.preventDefault(); this.classList.add('drop-active')"
+          ondragleave="this.classList.remove('drop-active')"
+          ondrop="event.preventDefault(); this.classList.remove('drop-active'); saveScreenshot('${slotId}', event.dataTransfer.files[0])"
+          class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 p-4 flex flex-col justify-between gap-2 transition-colors"
+        >
+          <div class="flex flex-col items-center justify-center text-center py-4">
+            <div class="w-10 h-10 rounded-xl bg-blue-100/80 dark:bg-blue-900/40 text-academic dark:text-blue-300 flex items-center justify-center mb-2">
+              <i data-lucide="image-plus" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-bold text-navy dark:text-white">${caption}</p>
+            ${editMode ? `
+              <label class="no-print mt-2.5 cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-600 text-academic dark:text-blue-300 text-xs font-semibold shadow-sm transition-colors">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Chọn / kéo-thả ảnh gốc
+                <input type="file" accept="image/*" class="hidden" onchange="saveScreenshot('${slotId}', this.files[0])" />
+              </label>
+            ` : '<p class="text-[11px] text-slate-400 mt-1">Chưa chèn ảnh minh chứng</p>'}
+          </div>
+          ${noteBlock}
+        </div>
+      `;
+    }
+
+    // =========================================
+    // 1. PROJECT METADATA (6 BÀI TẬP)
+    // =========================================
+    const projects = [
+      {
+        id: 1,
+        code: "Bài 1",
+        title: "Thao tác cơ bản với Tệp tin và Thư mục",
+        icon: "folder-tree",
+        color: "blue",
+        summary: "Thiết lập cấu trúc thư mục thực hành ThucHanh_Lương Quỳnh Anh trên Windows File Explorer, thực hành tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp tin.",
+        tags: ["File Explorer", "Quản lý dữ liệu", "15 Minh chứng"]
+      },
+      {
+        id: 2,
+        code: "Bài 2",
+        title: "Tìm kiếm & Đánh giá Thông tin Học thuật",
+        icon: "book-open",
+        color: "teal",
+        summary: "Nghiên cứu ứng dụng TBLT cải thiện kỹ năng nói EFL qua 11 nguồn học thuật uy tín (2018–2024), đánh giá độ tin cậy và trình bày danh mục chuẩn Harvard.",
+        tags: ["TBLT • EFL", "11 Nguồn học thuật", "Chuẩn Harvard"]
+      },
+      {
+        id: 3,
+        code: "Bài 3",
+        title: "Ứng dụng Prompt Engineering trong Học tập",
+        icon: "terminal",
+        color: "indigo",
+        summary: "Thực nghiệm 3 cấp độ Prompt (Cơ bản – Cải tiến – Nâng cao) trên 3 tác vụ học tập: Tóm tắt tài liệu, Giải thích GenAI và Tạo câu hỏi ôn tập theo Bloom's Taxonomy.",
+        tags: ["Role Prompting", "Structured Output", "Bloom's Taxonomy"]
+      },
+      {
+        id: 4,
+        code: "Bài 4",
+        title: "Công cụ Hợp tác Trực tuyến trong Dự án Nhóm",
+        icon: "users",
+        color: "sky",
+        summary: "Điều phối dự án truyền thông sự kiện học thuật nhóm E29BRT (ULIS – VNU) bằng hệ sinh thái 4 công cụ: Trello, Google Docs, Google Drive và Discord.",
+        tags: ["Trello", "Google Workspace", "Discord"]
+      },
+      {
+        id: 5,
+        code: "Bài 5",
+        title: "Sử dụng AI Tạo sinh Sáng tạo Nội dung Số",
+        icon: "sparkles",
+        color: "violet",
+        summary: "Phối hợp 3 công cụ AI tạo sinh (ChatGPT – DALL-E / ImageGen – Canva AI) để xây dựng sản phẩm Infographic giáo dục 'AI IN STUDENT LIFE'.",
+        tags: ["ChatGPT", "DALL-E", "Canva AI"]
+      },
+      {
+        id: 6,
+        code: "Bài 6",
+        title: "Sử dụng AI Có Trách Nhiệm trong Học thuật",
+        icon: "shield-check",
+        color: "emerald",
+        summary: "Phân tích chính sách AI tại UEH & ĐH Hoa Sen, thực hành 3 Prompt phản biện đạo đức, đề xuất 7 nguyên tắc cá nhân và Infographic liêm chính học thuật.",
+        tags: ["Chính sách UEH & HSU", "7 Nguyên tắc", "Liêm chính AI"]
+      }
+    ];
+
+    function renderProjectCards() {
+      const grid = document.getElementById('projectsGrid');
+      if (!grid) return;
+      const colorMap = {
+        blue: 'bg-blue-100 dark:bg-blue-900/50 text-academic dark:text-blue-300',
+        teal: 'bg-teal-100 dark:bg-teal-900/50 text-teal-600 dark:text-teal-300',
+        indigo: 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300',
+        sky: 'bg-sky-100 dark:bg-sky-900/50 text-sky-600 dark:text-sky-300',
+        violet: 'bg-violet-100 dark:bg-violet-900/50 text-violet-600 dark:text-violet-300',
+        emerald: 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-300'
+      };
+      const badgeColorMap = {
+        blue: 'bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-blue-600/25',
+        teal: 'bg-gradient-to-r from-teal-600 to-teal-500 text-white shadow-teal-600/25',
+        indigo: 'bg-gradient-to-r from-indigo-600 to-indigo-500 text-white shadow-indigo-600/25',
+        sky: 'bg-gradient-to-r from-sky-600 to-sky-500 text-white shadow-sky-600/25',
+        violet: 'bg-gradient-to-r from-violet-600 to-violet-500 text-white shadow-violet-600/25',
+        emerald: 'bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-emerald-600/25'
+      };
+
+      grid.innerHTML = projects.map(p => `
+        <article onclick="openProjectModal(${p.id})" class="project-card cursor-pointer glass-card rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-4 group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-2xl ${colorMap[p.color] || colorMap.blue} flex items-center justify-center shrink-0">
+                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
+              </div>
+              <span class="px-4 py-1.5 rounded-2xl text-base sm:text-lg font-extrabold tracking-wide shadow-md ${badgeColorMap[p.color] || badgeColorMap.blue}">${p.code}</span>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg text-navy dark:text-white group-hover:text-academic dark:group-hover:text-blue-400 transition-colors leading-snug">
+              ${p.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              ${p.summary}
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${p.tags.map(t => `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium bg-slate-100/90 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${t}</span>`).join('')}
+            </div>
+            <div class="flex items-center justify-between text-xs font-semibold text-academic dark:text-blue-400">
+              <span>Xem báo cáo & minh chứng</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function getProjectHTML(id) {
+      switch (id) {
+        case 1: return buildBai1();
+        case 2: return buildBai2();
+        case 3: return buildBai3();
+        case 4: return buildBai4();
+        case 5: return buildBai5();
+        case 6: return buildBai6();
+        default: return '';
+      }
+    }
+
+    // =========================================
+    // 2. DATA FOR BÀI 2 (11 ACADEMIC SOURCES)
+    // =========================================
+    const academicSources = [
+      { stt: 1, title: "Task-based language teaching: sorting out the misunderstandings (2018)", author: "Rod Ellis", type: "Bài báo khoa học", pub: "Int. Journal of Applied Linguistics (Wiley)", content: "Tổng hợp và làm rõ lại các khái niệm lý thuyết nền tảng về TBLT.", trust: "Rất cao", reason: "Tác giả là giáo sư hàng đầu; giúp nắm chắc bản chất TBLT, tránh hiểu sai khi áp dụng." },
+      { stt: 2, title: "The impact of task-based instruction on learner engagement and speaking proficiency in EFL contexts (2020)", author: "David Nunan", type: "Bài báo khoa học", pub: "RELC Journal (SAGE)", content: "Nghiên cứu thực nghiệm trên 200 học sinh về độ tương tác và năng lực nói.", trust: "Rất cao", reason: "Số liệu thực tế rõ ràng, chứng minh hiệu quả của TBLT đối với phản xạ nói." },
+      { stt: 3, title: "Task-based language education: From theory to practice (2019)", author: "Kris Van den Branden", type: "Bài báo khoa học", pub: "Annual Review of Applied Linguistics (Cambridge)", content: "Phân tích quá trình đưa TBLT từ lý thuyết vào xây dựng chương trình học.", trust: "Rất cao", reason: "Nội dung phân tích kỹ lưỡng, nguồn xuất bản có uy tín học thuật cực cao." },
+      { stt: 4, title: "Implementing task-based language teaching in secondary schools in Vietnam: Challenges and prospects (2021)", author: "Nguyễn Thị Minh Hồng", type: "Bài báo khoa học", pub: "Language Teaching Research Quarterly", content: "Khảo sát và phỏng vấn giáo viên cấp 2, cấp 3 tại Việt Nam.", trust: "Rất cao", reason: "Khảo sát thực tế tại Việt Nam nên rất gần gũi và có giá trị ứng dụng thực tiễn cao." },
+      { stt: 5, title: "Syllabus design for task-based language learning (2022)", author: "Michael H. Long", type: "Bài báo khoa học", pub: "Modern Language Journal (Wiley)", content: "Phân tích phương pháp thiết kế khung chương trình và các dạng bài tập giao tiếp.", trust: "Rất cao", reason: "Giúp ích nhiều cho việc định hình và xây dựng kế hoạch bài giảng." },
+      { stt: 6, title: "Doing task-based teaching in turbulent times: Reflections on classroom dynamics (2023)", author: "Jane Willis & Dave Willis", type: "Bài báo khoa học", pub: "System (Elsevier)", content: "Quan sát thực tế lớp học và đúc kết kinh nghiệm quản lý, xử lý tình huống.", trust: "Rất cao", reason: "Bài viết mới, giàu tính thực tiễn trong xử lý biến số quản lý lớp học." },
+      { stt: 7, title: "Task-Based Language Learning and Teaching (2019)", author: "Rod Ellis", type: "Sách chuyên khảo", pub: "Oxford University Press", content: "Hệ thống hóa toàn bộ lý thuyết và thực hành TBLT từ cơ bản đến nâng cao.", trust: "Rất cao", reason: "Tài liệu chuẩn mực mang tính giáo trình nền tảng cho ngành Ngôn ngữ Anh." },
+      { stt: 8, title: "Domains and Directions in the Development of TBLT (2020)", author: "Martin Bygate (Biên tập)", type: "Sách chuyên khảo", pub: "John Benjamins Publishing", content: "Tập hợp các nghiên cứu chuyên sâu về áp dụng TBLT trong từng kỹ năng cụ thể.", trust: "Cao", reason: "Cung cấp góc nhìn đa dạng, chuyên sâu từ nhiều nhà nghiên cứu khác nhau." },
+      { stt: 9, title: "A Guide to Task-Based Teaching (2021)", author: "British Council", type: "Tài liệu mở", pub: "Hội đồng Anh (British Council)", content: "Hướng dẫn ngắn gọn, trực quan cách tổ chức các hoạt động TBLT cho giáo viên.", trust: "Cao", reason: "Dễ hiểu, nhiều gợi ý bài tập thực hành có thể ứng dụng trực tiếp ngay tại lớp." },
+      { stt: 10, title: "Task-Based Language Teaching Pedagogies (2022)", author: "Trung tâm CARLA", type: "Tài liệu mở", pub: "Đại học Minnesota (USA)", content: "Kho tài nguyên chia sẻ các mẫu giáo án và phương pháp hoạt động nhóm.", trust: "Cao", reason: "Nguồn uy tín từ đại học Mỹ, trình bày khoa học, tiện lợi để tham khảo mẫu." },
+      { stt: 11, title: "Task prep and oral performance in EFL classrooms (2024)", author: "Mohammad Javad Ahmadian", type: "Bài báo khoa học", pub: "Language Awareness (Springer)", content: "Thực nghiệm kiểm tra mức độ trôi chảy khi cho học sinh chuẩn bị trước bài nói.", trust: "Rất cao", reason: "Cập nhật nghiên cứu mới nhất, cung cấp số liệu thực nghiệm so sánh cụ thể." }
+    ];
+
+    function setTrustFilter(level) {
+      currentTrustFilter = level;
+      document.querySelectorAll('.trust-filter-btn').forEach(btn => {
+        if (btn.dataset.trust === level) {
+          btn.classList.add('bg-academic', 'text-white');
+          btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+        } else {
+          btn.classList.remove('bg-academic', 'text-white');
+          btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+        }
+      });
+      filterAcademicSources();
+    }
+
+    function filterAcademicSources() {
+      const tbody = document.getElementById('academicTableBody');
+      if (!tbody) return;
+      const q = (document.getElementById('academicSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = academicSources.filter(s => {
+        const matchTrust = currentTrustFilter === 'ALL' || s.trust === currentTrustFilter;
+        const matchText = !q ||
+          s.title.toLowerCase().includes(q) ||
+          s.author.toLowerCase().includes(q) ||
+          s.pub.toLowerCase().includes(q) ||
+          s.type.toLowerCase().includes(q);
+        return matchTrust && matchText;
+      });
+
+      const countEl = document.getElementById('academicCountLabel');
+      if (countEl) countEl.textContent = `Hiển thị ${filtered.length}/11 tài liệu`;
+
+      tbody.innerHTML = filtered.map(s => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+          <td class="px-3 py-2.5 font-bold text-slate-500">${s.stt}</td>
+          <td class="px-3 py-2.5">
+            <p class="font-semibold text-navy dark:text-white">${s.title}</p>
+            <p class="text-[11px] text-academic dark:text-blue-400 mt-0.5">Tác giả: ${s.author}</p>
+          </td>
+          <td class="px-3 py-2.5">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800">${s.type}</span>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${s.pub}</p>
+          </td>
+          <td class="px-3 py-2.5 text-slate-600 dark:text-slate-300">${s.content}</td>
+          <td class="px-3 py-2.5">
+            <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold ${s.trust === 'Rất cao' ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300' : 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300'}">${s.trust}</span>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${s.reason}</p>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================
+    // 3. BUILD PROJECT DETAIL VIEWS (BÀI 1 - 4)
+    // =========================================
+
+    // --- BÀI 1 ---
+    function buildBai1() {
+      const b1Shots = [
+        { id: "b1_1", caption: "Bước 1: Mở File Explorer (Windows + E)", note: "Nhấn tổ hợp phím Windows + E hoặc nhấp vào biểu tượng thư mục màu vàng trên thanh tác vụ (Taskbar) để mở File Explorer." },
+        { id: "b1_2", caption: "Bước 2: Truy cập This PC & chọn ổ đĩa lưu trữ", note: "Ở cột điều hướng bên trái, nhấp vào This PC và chọn ổ đĩa lưu trữ (hoặc thư mục Documents/OneDrive) để tổ chức thư mục thực hành." },
+        { id: "b1_3", caption: "Bước 3: Tạo thư mục ThucHanh_Lương Quỳnh Anh", note: "Nhấp chuột phải vào khoảng trống → New → Folder, đặt tên chuẩn theo quy tắc ThucHanh_Lương Quỳnh Anh và nhấn Enter." },
+        { id: "b1_4", caption: "Bước 4: Truy cập vào bên trong thư mục vừa tạo", note: "Nhấp đúp chuột vào thư mục ThucHanh_Lương Quỳnh Anh (kiểm tra đường dẫn hiển thị trên thanh địa chỉ, thư mục đang trống)." },
+        { id: "b1_5", caption: "Bước 5: Tạo tệp tin văn bản GhiChu.txt", note: "Nhấp chuột phải → New → Text Document, đặt tên tệp là GhiChu.txt và nhấn Enter để hoàn tất tạo tệp mới." },
+        { id: "b1_6", caption: "Bước 6: Đổi tên tệp thành GhiChuQuanTrong.txt", note: "Nhấp chuột phải vào GhiChu.txt → chọn Rename (hoặc nhấn F2), đổi tên thành GhiChuQuanTrong.txt." },
+        { id: "b1_7", caption: "Bước 7: Tạo thư mục con TaiLieu", note: "Trong thư mục ThucHanh_Lương Quỳnh Anh, nhấp chuột phải → New → Folder và đặt tên thư mục con là TaiLieu." },
+        { id: "b1_8a", caption: "Bước 8a: Sao chép tệp GhiChuQuanTrong.txt (Copy)", note: "Nhấp chuột phải vào tệp GhiChuQuanTrong.txt → chọn Copy (hoặc nhấn Ctrl + C) để sao chép vào bộ nhớ tạm." },
+        { id: "b1_8b", caption: "Bước 8b: Dán bản sao vào thư mục TaiLieu (Paste)", note: "Mở thư mục TaiLieu, nhấp chuột phải → Paste (hoặc Ctrl + V). Kết quả có bản sao GhiChuQuanTrong.txt bên trong TaiLieu." },
+        { id: "b1_9a", caption: "Bước 9a: Tạo tệp tin mới DiChuyen.txt", note: "Quay lại thư mục gốc ThucHanh_Lương Quỳnh Anh và tạo một tệp văn bản mới đặt tên là DiChuyen.txt." },
+        { id: "b1_9b", caption: "Bước 9b: Cắt tệp DiChuyen.txt (Cut - Ctrl + X)", note: "Nhấp chuột phải vào DiChuyen.txt → chọn Cut (hoặc nhấn Ctrl + X) để chuẩn bị di chuyển tệp sang thư mục mới." },
+        { id: "b1_9c", caption: "Bước 9c: Dán DiChuyen.txt vào TaiLieu (Paste - Ctrl + V)", note: "Mở thư mục TaiLieu và nhấn Ctrl + V. Tệp DiChuyen.txt biến mất khỏi thư mục gốc và chỉ còn ở vị trí mới trong TaiLieu." },
+        { id: "b1_10", caption: "Bước 10: Xóa tệp GhiChuQuanTrong.txt vào Thùng rác", note: "Trong thư mục TaiLieu, nhấp chuột phải vào GhiChuQuanTrong.txt → chọn Delete để chuyển tệp vào Recycle Bin." },
+        { id: "b1_11", caption: "Bước 11: Xóa vĩnh viễn DiChuyen.txt (Shift + Delete)", note: "Chọn tệp DiChuyen.txt, nhấn giữ Shift + Delete và xác nhận hộp thoại cảnh báo để xóa vĩnh viễn không qua Thùng rác." },
+        { id: "b1_12", caption: "Bước 12: Khôi phục GhiChuQuanTrong.txt từ Recycle Bin", note: "Mở Recycle Bin trên màn hình nền, nhấp chuột phải vào GhiChuQuanTrong.txt → chọn Restore để đưa tệp trở lại thư mục TaiLieu." }
+      ];
+
+      return `
+        <div class="rounded-2xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-800/60 p-5">
+          <h4 class="font-bold text-academic dark:text-blue-300 mb-1.5 flex items-center gap-2">
+            <i data-lucide="folder-tree" class="w-4 h-4"></i> Mục tiêu & Quy tắc tổ chức thư mục
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Thực hành thành thạo toàn bộ thao tác quản lý dữ liệu trên Windows File Explorer: tạo cây thư mục phân cấp chuẩn <code>ThucHanh_Lương Quỳnh Anh / TaiLieu</code>, đặt tên tệp rõ ràng không ký tự lỗi, phân biệt rõ <strong>Copy/Paste</strong>, <strong>Cut/Paste</strong>, xóa tạm (<code>Delete</code>), xóa vĩnh viễn (<code>Shift + Delete</code>) và khôi phục dữ liệu từ <strong>Recycle Bin</strong>.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-900 text-slate-100 p-4 font-mono text-xs overflow-x-auto">
+          <p class="text-teal-400 font-bold mb-1.5">// Cấu trúc thư mục thực hành chuẩn hóa</p>
+          <pre class="leading-relaxed">OneDrive / This PC
+└── 📁 ThucHanh_Lương Quỳnh Anh
+    ├── 📄 GhiChuQuanTrong.txt  (Đổi tên từ GhiChu.txt)
+    └── 📁 TaiLieu
+        ├── 📄 GhiChuQuanTrong.txt  (Copy → Delete → Restore từ Recycle Bin)
+        └── ❌ DiChuyen.txt         (Cut & Paste → Xóa vĩnh viễn Shift + Delete)</pre>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-navy dark:text-white mb-3 flex items-center gap-2">
+            <i data-lucide="images" class="w-4 h-4 text-academic"></i> Nhật ký 15 ảnh chụp màn hình thao tác gốc (kèm Note từng bước)
+          </h4>
+          ${renderBulkUploadBar(b1Shots.map(s => s.id), 'Bài 1')}
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${b1Shots.map(s => renderScreenshotSlot(s.id, s.caption, s.note)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- BÀI 2 ---
+    function buildBai2() {
+      const harvardRefs = [
+        "Ahmadian, M. J. (2024) 'Task prep and oral performance in EFL classrooms', Language Awareness, 33(1), pp. 85-102.",
+        "British Council (2021) A guide to task-based teaching. TeachingEnglish Expert Series. Available at: https://www.teachingenglish.org.uk/ (Accessed: 25 October 2026).",
+        "Bygate, M. (ed.) (2020) Domains and directions in the development of TBLT. Amsterdam: John Benjamins Publishing Company.",
+        "Center for Advanced Research on Language Acquisition - CARLA (2022) Task-based language teaching pedagogies. University of Minnesota. Available at: https://carla.umn.edu/ (Accessed: 25 October 2026).",
+        "Ellis, R. (2018) 'Task-based language teaching: sorting out the misunderstandings', International Journal of Applied Linguistics, 28(3), pp. 388-402.",
+        "Ellis, R. (2019) Task-Based Language Learning and Teaching. Oxford: Oxford University Press.",
+        "Long, M. H. (2022) 'Syllabus design for task-based language learning', Modern Language Journal, 106(2), pp. 301-318.",
+        "Nguyen, T. M. H. (2021) 'Implementing task-based language teaching in secondary schools in Vietnam: Challenges and prospects', Language Teaching Research Quarterly, 18, pp. 45-60.",
+        "Nunan, D. (2020) 'The impact of task-based instruction on learner engagement and speaking proficiency in EFL contexts', RELC Journal, 51(1), pp. 115-128.",
+        "Van den Branden, K. (2019) 'Task-based language education: From theory to practice', Annual Review of Applied Linguistics, 39, pp. 60-73.",
+        "Willis, J. and Willis, D. (2023) 'Doing task-based teaching in turbulent times: Reflections on classroom dynamics', System, 112, p. 102980."
+      ];
+
+      return `
+        <div class="rounded-2xl bg-teal-50/80 dark:bg-teal-950/40 border border-teal-200/70 dark:border-teal-800/60 p-5 space-y-2">
+          <h4 class="font-bold text-teal-700 dark:text-teal-300 flex items-center gap-2">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Chủ đề nghiên cứu (Ngành Ngôn ngữ Anh)
+          </h4>
+          <p class="text-sm font-bold text-navy dark:text-white">
+            Ứng dụng phương pháp dạy học dựa trên nhiệm vụ (Task-Based Language Teaching – TBLT) để cải thiện kỹ năng nói cho học sinh học tiếng Anh (EFL).
+          </p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <strong>Phạm vi tìm kiếm (2018–2026):</strong> Khai thác Google Scholar, thư viện trường, các tạp chí phản biện kín uy tín (<em>System, RELC Journal, Language Teaching Research, Modern Language Journal</em>), sách chuyên khảo (Oxford, John Benjamins) và tài liệu mở từ British Council & Đại học Minnesota (CARLA).
+          </p>
+        </div>
+
+        <!-- Interactive Filter & Search -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button onclick="setTrustFilter('ALL')" data-trust="ALL" class="trust-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-academic text-white transition-colors">Tất cả (11)</button>
+              <button onclick="setTrustFilter('Rất cao')" data-trust="Rất cao" class="trust-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">Độ tin cậy: Rất cao (8)</button>
+              <button onclick="setTrustFilter('Cao')" data-trust="Cao" class="trust-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">Độ tin cậy: Cao (3)</button>
+            </div>
+            <div class="relative w-full sm:w-64">
+              <input id="academicSearchInput" type="text" oninput="filterAcademicSources()" placeholder="Tìm tác giả, tên bài, NXB..." class="w-full pl-9 pr-3 py-1.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-academic" />
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            </div>
+          </div>
+
+          <p id="academicCountLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Hiển thị 11/11 tài liệu</p>
+
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 dark:bg-slate-800">
+                <tr>
+                  <th class="px-3 py-2.5 font-semibold">#</th>
+                  <th class="px-3 py-2.5 font-semibold">Tên tài liệu & Tác giả</th>
+                  <th class="px-3 py-2.5 font-semibold">Loại hình & NXB</th>
+                  <th class="px-3 py-2.5 font-semibold">Phương pháp / Nội dung chính</th>
+                  <th class="px-3 py-2.5 font-semibold">Đánh giá độ tin cậy</th>
+                </tr>
+              </thead>
+              <tbody id="academicTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- General Evaluation -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <p class="font-bold text-navy dark:text-white mb-1">Bài báo tạp chí (Peer-review)</p>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Nguồn tin cậy nhất do trải qua phản biện kín nghiêm ngặt, số liệu rõ ràng và phương pháp minh bạch.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <p class="font-bold text-navy dark:text-white mb-1">Sách chuyên khảo</p>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Giúp tiếp cận và hệ thống hóa nền tảng lý thuyết TBLT một cách bài bản, chuẩn hóa.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <p class="font-bold text-navy dark:text-white mb-1">Tài liệu mở uy tín</p>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Trực quan, giàu tính ứng dụng và dễ triển khai mẫu giáo án vào thực tế giảng dạy.</p>
+          </div>
+        </div>
+
+        <!-- Harvard Reference List -->
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 p-5">
+          <h4 class="font-bold text-navy dark:text-white mb-3 flex items-center gap-2 text-sm">
+            <i data-lucide="quote" class="w-4 h-4 text-teal-600"></i> Danh mục Tài liệu Tham khảo (Định dạng Harvard)
+          </h4>
+          <ol class="space-y-2 text-xs text-slate-700 dark:text-slate-300 list-decimal pl-5 leading-relaxed">
+            ${harvardRefs.map(r => `<li>${r}</li>`).join('')}
+          </ol>
+        </div>
+      `;
+    }
+
+    // --- BÀI 3 ---
+    const b3AllSlotIds = [
+      'b3_1_basic', 'b3_1_imp', 'b3_1_adv1', 'b3_1_adv2', 'b3_1_adv3',
+      'b3_2_basic', 'b3_2_imp', 'b3_2_adv'
+    ];
+
+    function setPromptTask(idx) {
+      currentPromptTask = idx;
+      document.querySelectorAll('.prompt-task-btn').forEach(btn => {
+        if (Number(btn.dataset.task) === idx) {
+          btn.classList.add('bg-indigo-600', 'text-white');
+          btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+        } else {
+          btn.classList.remove('bg-indigo-600', 'text-white');
+          btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+        }
+      });
+      renderPromptTaskContent();
+    }
+
+    function renderPromptTaskContent() {
+      const container = document.getElementById('promptTaskContainer');
+      if (!container) return;
+
+      if (currentPromptTask === 1) {
+        container.innerHTML = `
+          <div class="space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <span class="font-bold text-slate-500">1. Prompt cơ bản</span>
+                <p class="mt-1 text-slate-700 dark:text-slate-300 italic">"Hãy tóm tắt bài báo sau: 'Những xu hướng của giới trẻ ảnh hưởng tới tương lai việc làm'"</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60">
+                <span class="font-bold text-academic dark:text-blue-300">2. Prompt cải tiến</span>
+                <p class="mt-1 text-slate-700 dark:text-slate-300 italic">Giới hạn ~150 từ, nêu ý chính, trình bày 3 luận điểm quan trọng nhất bằng gạch đầu dòng.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60">
+                <span class="font-bold text-indigo-700 dark:text-indigo-300">3. Prompt nâng cao</span>
+                <p class="mt-1 text-slate-700 dark:text-slate-300 italic">Đóng vai giảng viên Quản trị nhân lực: phân tích xu hướng, xác định chủ đề, tóm tắt 100 từ & 200 từ, 3 từ khóa chính.</p>
+              </div>
+            </div>
+
+            <div>
+              <h5 class="font-bold text-xs sm:text-sm text-navy dark:text-white mb-2.5">Minh chứng kết quả Prompt cơ bản & Prompt cải tiến (2 ảnh)</h5>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${renderScreenshotSlot('b3_1_basic', 'Tác vụ 1 – Kết quả Prompt cơ bản', 'Ghi chú ảnh cần chèn: Ảnh chụp màn hình câu trả lời của AI khi dùng Prompt cơ bản tóm tắt bài báo về xu hướng việc làm giới trẻ (trình bày dạng đoạn văn liền mạch).')}
+                ${renderScreenshotSlot('b3_1_imp', 'Tác vụ 1 – Kết quả Prompt cải tiến', 'Ghi chú ảnh cần chèn: Ảnh chụp màn hình kết quả Prompt cải tiến có phân tách rõ Ý chính và 3 luận điểm quan trọng bằng gạch đầu dòng trong khoảng 150 từ.')}
+              </div>
+            </div>
+
+            <div>
+              <h5 class="font-bold text-xs sm:text-sm text-indigo-700 dark:text-indigo-300 mb-2.5">Minh chứng kết quả Prompt nâng cao (3 khung ảnh)</h5>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                ${renderScreenshotSlot('b3_1_adv1', 'Tác vụ 1 – Prompt nâng cao (Ảnh 1/3)', 'Ghi chú ảnh cần chèn: Ảnh chụp phần đầu câu lệnh Role Prompting (Giảng viên Quản trị nhân lực) và phần phân tích xu hướng chính – chủ đề trung tâm.')}
+                ${renderScreenshotSlot('b3_1_adv2', 'Tác vụ 1 – Prompt nâng cao (Ảnh 2/3)', 'Ghi chú ảnh cần chèn: Ảnh chụp phần kết quả tóm tắt ngắn (100 từ) và tóm tắt chi tiết (200 từ) do AI tạo ra.')}
+                ${renderScreenshotSlot('b3_1_adv3', 'Tác vụ 1 – Prompt nâng cao (Ảnh 3/3)', 'Ghi chú ảnh cần chèn: Ảnh chụp phần liệt kê 3 từ khóa chính và phần kết luận phân tích tác động đến người lao động.')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (currentPromptTask === 2) {
+        container.innerHTML = `
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <span class="font-bold text-slate-500">1. Prompt cơ bản</span>
+                <p class="mt-1 text-slate-700 dark:text-slate-300 italic">"Giải thích khái niệm GenAI."</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60">
+                <span class="font-bold text-academic dark:text-blue-300">2. Prompt cải tiến</span>
+                <p class="mt-1 text-slate-700 dark:text-slate-300 italic">Giải thích cho sinh viên năm nhất, ngôn ngữ đơn giản, tránh thuật ngữ khó, có ít nhất 2 ví dụ thực tế.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60">
+                <span class="font-bold text-indigo-700 dark:text-indigo-300">3. Prompt nâng cao</span>
+                <p class="mt-1 text-slate-700 dark:text-slate-300 italic">Đóng vai giảng viên AI: Định nghĩa, giải thích đời thường, ví dụ thực tế, so sánh cách con người học và các hiểu lầm phổ biến.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${renderScreenshotSlot('b3_2_basic', 'Tác vụ 2 – Kết quả Prompt cơ bản (GenAI)', 'Ghi chú ảnh cần chèn: Ảnh chụp câu trả lời AI cho Prompt cơ bản giải thích GenAI và ví dụ ChatGPT, Copilot, DALL-E.')}
+              ${renderScreenshotSlot('b3_2_imp', 'Tác vụ 2 – Kết quả Prompt cải tiến (GenAI)', 'Ghi chú ảnh cần chèn: Ảnh chụp kết quả giải thích GenAI cho sinh viên năm nhất bằng ngôn ngữ gần gũi kèm ví dụ thực tế học tập.')}
+              ${renderScreenshotSlot('b3_2_adv', 'Tác vụ 2 – Kết quả Prompt nâng cao (GenAI)', 'Ghi chú ảnh cần chèn: Ảnh chụp kết quả đóng vai giảng viên AI trình bày có cấu trúc rõ ràng (Định nghĩa, ngôn ngữ đời thường, so sánh, hiểu lầm).')}
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-200 dark:bg-slate-700">1. Prompt cơ bản</span>
+              <p class="italic text-slate-500">"Hãy tạo câu hỏi ôn tập về bài báo."</p>
+              <ul class="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300 text-xs">
+                <li>Gen Z dự kiến chiếm bao nhiêu % lực lượng lao động?</li>
+                <li>GenAI là gì? Mô hình hybrid là gì?</li>
+                <li>Nghề tay trái có ý nghĩa như thế nào?</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 space-y-2">
+              <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-100 dark:bg-blue-900/60 text-academic dark:text-blue-300">2. Prompt cải tiến</span>
+              <p class="italic text-slate-500">10 câu hỏi (5 trắc nghiệm + 5 tự luận) kèm đáp án.</p>
+              <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/60 text-xs space-y-1">
+                <p><strong>Trắc nghiệm mẫu:</strong> Gen Z dự kiến chiếm bao nhiêu % lực lượng lao động toàn cầu? → <strong>B. 23%</strong></p>
+                <p><strong>Tự luận mẫu:</strong> Phân tích tác động của GenAI đối với thị trường lao động hiện nay.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 space-y-2">
+              <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">3. Prompt nâng cao</span>
+              <p class="italic text-slate-500">Chuyên gia thiết kế đề thi đại học theo Bloom's Taxonomy.</p>
+              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                Phân bổ chuẩn <strong>3 nhận biết – 3 thông hiểu – 2 vận dụng – 2 vận dụng cao</strong>, mỗi câu đều có đáp án, giải thích chi tiết và gắn nhãn mức độ tư duy Bloom's Taxonomy.
+              </p>
+            </div>
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function buildBai3() {
+      return `
+        <div class="rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60 p-5">
+          <h4 class="font-bold text-indigo-700 dark:text-indigo-300 mb-1.5 flex items-center gap-2">
+            <i data-lucide="terminal" class="w-4 h-4"></i> Thực nghiệm Prompt Engineering trên 3 tác vụ học tập
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            So sánh trực tiếp chất lượng đầu ra của AI giữa <strong>Prompt cơ bản</strong>, <strong>Prompt cải tiến</strong> và <strong>Prompt nâng cao</strong> áp dụng 4 kỹ thuật cốt lõi: <em>Role Prompting, Task Decomposition, Structured Output</em> và <em>Few-shot Prompting</em>.
+          </p>
+        </div>
+
+        ${renderBulkUploadBar(b3AllSlotIds, 'Bài 3')}
+
+        <!-- Interactive Task Tabs -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setPromptTask(1)" data-task="1" class="prompt-task-btn px-3.5 py-2 rounded-xl text-xs font-semibold ${currentPromptTask === 1 ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'} transition-colors">Tác vụ 1: Tóm tắt tài liệu (5 ảnh)</button>
+            <button onclick="setPromptTask(2)" data-task="2" class="prompt-task-btn px-3.5 py-2 rounded-xl text-xs font-semibold ${currentPromptTask === 2 ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'} transition-colors">Tác vụ 2: Giải thích GenAI (3 ảnh)</button>
+            <button onclick="setPromptTask(3)" data-task="3" class="prompt-task-btn px-3.5 py-2 rounded-xl text-xs font-semibold ${currentPromptTask === 3 ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'} transition-colors">Tác vụ 3: Tạo câu hỏi ôn tập</button>
+          </div>
+          <div id="promptTaskContainer"></div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div>
+          <h4 class="font-bold text-navy dark:text-white mb-2.5 text-sm">Bảng so sánh hiệu quả 3 phiên bản Prompt</h4>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-100 dark:bg-slate-800">
+                <tr>
+                  <th class="px-3.5 py-2.5 font-semibold">Tiêu chí</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Prompt cơ bản</th>
+                  <th class="px-3.5 py-2.5 font-semibold text-academic dark:text-blue-400">Prompt cải tiến</th>
+                  <th class="px-3.5 py-2.5 font-semibold text-indigo-600 dark:text-indigo-400">Prompt nâng cao</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr><td class="px-3.5 py-2 font-medium">Độ chi tiết</td><td class="px-3.5 py-2">Thấp</td><td class="px-3.5 py-2">Trung bình</td><td class="px-3.5 py-2 font-bold text-emerald-600 dark:text-emerald-400">Cao</td></tr>
+                <tr><td class="px-3.5 py-2 font-medium">Độ chính xác</td><td class="px-3.5 py-2">Trung bình</td><td class="px-3.5 py-2">Cao</td><td class="px-3.5 py-2 font-bold text-emerald-600 dark:text-emerald-400">Rất cao</td></tr>
+                <tr><td class="px-3.5 py-2 font-medium">Cấu trúc đầu ra</td><td class="px-3.5 py-2">Chưa ổn định</td><td class="px-3.5 py-2">Rõ ràng</td><td class="px-3.5 py-2 font-bold text-emerald-600 dark:text-emerald-400">Rất rõ ràng</td></tr>
+                <tr><td class="px-3.5 py-2 font-medium">Hỗ trợ học tập</td><td class="px-3.5 py-2">Trung bình</td><td class="px-3.5 py-2">Tốt</td><td class="px-3.5 py-2 font-bold text-emerald-600 dark:text-emerald-400">Rất tốt</td></tr>
+                <tr><td class="px-3.5 py-2 font-medium">Phù hợp mục tiêu</td><td class="px-3.5 py-2">Thấp</td><td class="px-3.5 py-2">Cao</td><td class="px-3.5 py-2 font-bold text-emerald-600 dark:text-emerald-400">Rất cao</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- BÀI 4 ---
+    function buildBai4() {
+      const b4Shots = [
+        { id: "b4_1", caption: "1. Trello – Hồ sơ tài khoản cá nhân", note: "Ghi chú ảnh cần chèn: Ảnh chụp tài khoản Trello cá nhân của Lương Quỳnh Anh thiết lập đầy đủ tên thật và ảnh đại diện." },
+        { id: "b4_2", caption: "2. Trello – Bảng Kanban Dự án Truyền thông Nhóm E29BRT", note: "Ghi chú ảnh cần chèn: Ảnh chụp bảng Trello chia cột Cần làm / Đang làm / Đang kiểm tra / Đã xong với các thẻ gắn nhãn màu ưu tiên và Deadline cụ thể." },
+        { id: "b4_3", caption: "3. Google Docs – Soạn thảo cộng tác & Bình luận (Comment)", note: "Ghi chú ảnh cần chèn: Ảnh chụp tài liệu DA_NoiDung_LuongQuynhAnh_20261112 thể hiện Key Message, Social Media Plan và khung bình luận góp ý nhóm." },
+        { id: "b4_4", caption: "4. Google Docs – Nhật ký phiên bản (Version History)", note: "Ghi chú ảnh cần chèn: Ảnh chụp lịch sử chỉnh sửa (Version History) lưu vết đóng góp nội dung theo thời gian thực để tránh ghi đè và dễ khôi phục." },
+        { id: "b4_5", caption: "5. Google Drive – Cấu trúc thư mục & Quy tắc đặt tên tệp", note: "Ghi chú ảnh cần chèn: Ảnh chụp cây thư mục [DA] Du an truyen thong 2026 > 02_Noi_dung_Content và tệp đặt tên chuẩn [Mã dự án]_[Hạng mục]_[Người tạo]_[Ngày]." },
+        { id: "b4_6", caption: "6. Google Drive – Thiết lập phân quyền chia sẻ", note: "Ghi chú ảnh cần chèn: Ảnh chụp hộp thoại phân quyền chia sẻ thư mục dự án trên Google Drive đảm bảo đúng vai trò truy cập cho từng thành viên." },
+        { id: "b4_7", caption: "7. Discord – Thảo luận & Điều phối tiến độ trên kênh nhóm", note: "Ghi chú ảnh cần chèn: Ảnh chụp lịch sử trao đổi trên kênh Discord (#lên-kế-hoạch-phiên) báo cáo cập nhật Key Message, góp ý chỉnh tiêu đề và nhắc tiến độ." }
+      ];
+
+      return `
+        <div class="rounded-2xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200/70 dark:border-sky-800/60 p-5 space-y-1.5">
+          <h4 class="font-bold text-sky-700 dark:text-sky-300 flex items-center gap-2">
+            <i data-lucide="users" class="w-4 h-4"></i> Dự án nhóm: Kế hoạch truyền thông & tổ chức sự kiện học thuật sinh viên
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <strong>Lớp / Khóa:</strong> E29BRT – QH2026 (ULIS - VNU) • <strong>Vai trò cá nhân:</strong> Thành viên phụ trách nội dung (biên soạn Key Message, thông cáo báo chí, kịch bản bài đăng và lời dẫn sự kiện).
+          </p>
+        </div>
+
+        <!-- 7 Original Screenshot Evidence Cards -->
+        <div>
+          <h4 class="font-bold text-navy dark:text-white mb-3 flex items-center gap-2">
+            <i data-lucide="images" class="w-4 h-4 text-sky-600"></i> Minh chứng ảnh chụp màn hình gốc 4 công cụ hợp tác (7 ảnh)
+          </h4>
+          ${renderBulkUploadBar(b4Shots.map(s => s.id), 'Bài 4')}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${b4Shots.map(s => renderScreenshotSlot(s.id, s.caption, s.note)).join('')}
+          </div>
+        </div>
+
+        <!-- Tool Evaluation Table -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-100 dark:bg-slate-800">
+              <tr>
+                <th class="px-3.5 py-2.5 font-semibold">Công cụ</th>
+                <th class="px-3.5 py-2.5 font-semibold">Chức năng</th>
+                <th class="px-3.5 py-2.5 font-semibold">Ưu điểm nổi bật</th>
+                <th class="px-3.5 py-2.5 font-semibold">Hạn chế & Giải pháp</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr><td class="px-3.5 py-2 font-bold text-academic dark:text-blue-400">Trello</td><td class="px-3.5 py-2">Quản lý dự án</td><td class="px-3.5 py-2">Trực quan hóa đầu việc, nhãn màu ưu tiên & deadline rõ ràng.</td><td class="px-3.5 py-2">Chia nhỏ tác vụ theo khung 2 giờ và duy trì kỷ luật cập nhật thẻ.</td></tr>
+              <tr><td class="px-3.5 py-2 font-bold text-academic dark:text-blue-400">Google Docs</td><td class="px-3.5 py-2">Soạn thảo cộng tác</td><td class="px-3.5 py-2">Cùng viết thời gian thực, lưu Version History chi tiết.</td><td class="px-3.5 py-2">Dùng Suggesting Mode & Comment để tránh xung đột văn phong.</td></tr>
+              <tr><td class="px-3.5 py-2 font-bold text-academic dark:text-blue-400">Google Drive</td><td class="px-3.5 py-2">Lưu trữ & Chia sẻ</td><td class="px-3.5 py-2">Phân cấp thư mục logic giúp tìm kiếm tài liệu dưới 5 giây.</td><td class="px-3.5 py-2">Thống nhất quy tắc đặt tên tệp và phân quyền chặt chẽ.</td></tr>
+              <tr><td class="px-3.5 py-2 font-bold text-academic dark:text-blue-400">Discord</td><td class="px-3.5 py-2">Giao tiếp nhóm</td><td class="px-3.5 py-2">Phân kênh khoa học, phản hồi nhanh, gọi thoại họp nhóm mượt.</td><td class="px-3.5 py-2">Ghim tin nhắn (Pin) và gắn thẻ @tên kèm mốc giờ deadline.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // --- BÀI 5 ---
+    function buildBai5() {
+      const b5Prompt1Shots = [
+        {
+          id: "b5_1",
+          caption: "Prompt 1 (Ảnh 1/3): Câu lệnh Brainstorming & Phần 1 – What Is AI?",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp câu lệnh Prompt 1 (Brainstorming) trên ChatGPT yêu cầu đề xuất 5 phần nội dung cho Infographic 'AI in Student Life' cùng phần đầu kết quả (Mục 1: What Is Artificial Intelligence?)."
+        },
+        {
+          id: "b5_1b",
+          caption: "Prompt 1 (Ảnh 2/3): Giải thích AI & Phần 2 – AI in Everyday Student Life",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp phần tiếp theo của Prompt 1 hiển thị đặc điểm AI, ví dụ (ChatGPT, Google Gemini, Siri) và Mục 2: AI in Everyday Student Life."
+        },
+        {
+          id: "b5_1c",
+          caption: "Prompt 1 (Ảnh 3/3): Phần 3 – Benefits of AI for Students",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp phần kết quả Mục 3: Benefits of AI for Students (Personalized Learning, Saves Time, 24/7 Support, Boosts Creativity, Improves Skills)."
+        }
+      ];
+
+      const b5Prompt2Shots = [
+        {
+          id: "b5_2",
+          caption: "Prompt 2 (Ảnh 1/3): Câu lệnh phát triển nội dung & Bìa Infographic",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp câu lệnh Prompt 2 yêu cầu viết hoàn chỉnh nội dung Infographic 'AI in Student Life' ngắn gọn, cân bằng cả tác động tích cực – tiêu cực và phần mở đầu."
+        },
+        {
+          id: "b5_2b",
+          caption: "Prompt 2 (Ảnh 2/3): Nội dung Mục 01 (What Is AI?) & Mục 02 (AI in Daily Student Life)",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp nội dung chi tiết Mục 01 (What Is AI?) và Mục 02 (AI in Daily Student Life: Learning, Homework, Language, Planning, Creativity)."
+        },
+        {
+          id: "b5_2c",
+          caption: "Prompt 2 (Ảnh 3/3): Nội dung Mục 03 (Benefits), 04 (Challenges) & 05 (Use AI Responsibly!)",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp nội dung chi tiết Mục 03 (The Benefits of AI), Mục 04 (The Challenges of AI) và Mục 05 (Use AI Responsibly! – Smart Tips for Students)."
+        }
+      ];
+
+      const b5Prompt3Shots = [
+        {
+          id: "b5_3",
+          caption: "Prompt 3 (Ảnh 1/4): Câu lệnh kiểm tra nội dung & Phát hiện ý trùng lặp",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp câu lệnh Prompt 3 yêu cầu ChatGPT rà soát nội dung và Phần 1 (Repetitive or unnecessary information – chỉ ra các ý trùng lặp cần rút gọn)."
+        },
+        {
+          id: "b5_3b",
+          caption: "Prompt 3 (Ảnh 2/4): Rà soát nhận định mơ hồ & Rủi ro còn thiếu",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp bảng Phần 2 (Vague or potentially misleading statements) và Phần 3 (Missing risks and responsible-use advice: Bias, Fake content, Data privacy, Copyright, Fact-checking)."
+        },
+        {
+          id: "b5_3c",
+          caption: "Prompt 3 (Ảnh 3/4): Phiên bản nội dung cải tiến (Improved Final Content – Phần đầu)",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp phần mở đầu của bản nội dung hoàn thiện sau phản biện ('AI IN STUDENT LIFE – Learn Smarter. Think Better.')."
+        },
+        {
+          id: "b5_3d",
+          caption: "Prompt 3 (Ảnh 4/4): Phiên bản nội dung cải tiến (Mục 01, 02 & 03 hoàn chỉnh)",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp các mục nội dung đã được tinh chỉnh chặt chẽ, loại bỏ trùng lặp và chính xác hơn sau khi kiểm tra."
+        }
+      ];
+
+      const b5DesignShots = [
+        {
+          id: "b5_4",
+          caption: "DALL-E / ImageGen – Tạo hình minh họa vector tối giản",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp giao diện tạo hình minh họa vector phẳng tối giản (học sinh học cùng AI, bảng màu xanh đậm – tím nhạt – trắng) cùng câu lệnh mô tả."
+        },
+        {
+          id: "b5_5",
+          caption: "Canva AI – Thiết kế Infographic dọc \"AI IN STUDENT LIFE\"",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp giao diện Canva AI thiết kế hoàn thiện sản phẩm Infographic dọc 5 phần 'AI IN STUDENT LIFE' với bố cục và phân cấp rõ ràng."
+        }
+      ];
+
+      const b5AllSlotIds = [
+        ...b5Prompt1Shots,
+        ...b5Prompt2Shots,
+        ...b5Prompt3Shots,
+        ...b5DesignShots
+      ].map(s => s.id);
+
+      return `
+        <div class="rounded-2xl bg-violet-50/80 dark:bg-violet-950/40 border border-violet-200/70 dark:border-violet-800/60 p-5">
+          <h4 class="font-bold text-violet-700 dark:text-violet-300 mb-1.5 flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Dự án Infographic: AI IN STUDENT LIFE
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Xây dựng sản phẩm truyền thông trực quan <strong>"AI in Student Life – Trí tuệ nhân tạo trong đời sống học sinh"</strong> bằng cách phối hợp 3 công cụ AI tạo sinh: <strong>ChatGPT</strong> (3 vòng prompt lập kế hoạch, viết & phản biện nội dung), <strong>DALL-E / ImageGen</strong> (vẽ minh họa vector tối giản) và <strong>Canva AI</strong> (thiết kế bố cục dọc 5 phần).
+          </p>
+        </div>
+
+        <!-- 12 Original Screenshot Evidence Cards -->
+        <div class="space-y-6">
+          <div>
+            <h4 class="font-bold text-navy dark:text-white mb-3 flex items-center gap-2">
+              <i data-lucide="images" class="w-4 h-4 text-violet-600"></i> Minh chứng ảnh chụp màn hình gốc quy trình 3 công cụ AI (12 ảnh)
+            </h4>
+            ${renderBulkUploadBar(b5AllSlotIds, 'Bài 5')}
+          </div>
+
+          <!-- Prompt 1: 3 frames -->
+          <div>
+            <h5 class="font-bold text-xs sm:text-sm text-violet-700 dark:text-violet-300 mb-3 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-violet-100 dark:bg-violet-900/60 text-[11px]">ChatGPT • Prompt 1</span>
+              <span>Brainstorming dàn ý 5 phần (3 khung ảnh)</span>
+            </h5>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${b5Prompt1Shots.map(s => renderScreenshotSlot(s.id, s.caption, s.note)).join('')}
+            </div>
+          </div>
+
+          <!-- Prompt 2: 3 frames -->
+          <div>
+            <h5 class="font-bold text-xs sm:text-sm text-blue-700 dark:text-blue-300 mb-3 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/60 text-[11px]">ChatGPT • Prompt 2</span>
+              <span>Phát triển nội dung chi tiết (3 khung ảnh)</span>
+            </h5>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${b5Prompt2Shots.map(s => renderScreenshotSlot(s.id, s.caption, s.note)).join('')}
+            </div>
+          </div>
+
+          <!-- Prompt 3: 4 frames -->
+          <div>
+            <h5 class="font-bold text-xs sm:text-sm text-emerald-700 dark:text-emerald-300 mb-3 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/60 text-[11px]">ChatGPT • Prompt 3</span>
+              <span>Kiểm tra, phản biện & hoàn thiện nội dung (4 khung ảnh)</span>
+            </h5>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${b5Prompt3Shots.map(s => renderScreenshotSlot(s.id, s.caption, s.note)).join('')}
+            </div>
+          </div>
+
+          <!-- DALL-E & Canva AI: 2 frames -->
+          <div>
+            <h5 class="font-bold text-xs sm:text-sm text-indigo-700 dark:text-indigo-300 mb-3 flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-900/60 text-[11px]">Minh họa & Thiết kế</span>
+              <span>DALL-E / ImageGen & Canva AI (2 khung ảnh)</span>
+            </h5>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${b5DesignShots.map(s => renderScreenshotSlot(s.id, s.caption, s.note)).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison & Ethics -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <h5 class="font-bold text-navy dark:text-white mb-2">So sánh 3 công cụ AI tạo sinh</h5>
+            <ul class="space-y-1.5 text-slate-600 dark:text-slate-300">
+              <li><strong>ChatGPT:</strong> Mạnh về lập dàn ý, phát triển & rà soát nội dung nhưng cần kiểm chứng thông tin.</li>
+              <li><strong>DALL-E / ImageGen:</strong> Tạo hình minh họa độc đáo theo prompt nhưng đôi khi cần tinh chỉnh nhiều lần.</li>
+              <li><strong>Canva AI:</strong> Sắp xếp bố cục nhanh, đồng nhất màu sắc nhưng vẫn cần người chỉnh tay thứ bậc chữ.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <h5 class="font-bold text-navy dark:text-white mb-2">Vai trò con người & Đạo đức AI</h5>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              AI là công cụ hỗ trợ giúp tăng tốc quy trình sáng tạo, nhưng <strong>con người giữ vai trò chủ động</strong> trong việc kiểm chứng sự thật, tôn trọng bản quyền, bảo vệ dữ liệu nhạy cảm và chịu trách nhiệm cuối cùng cho sản phẩm.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- BÀI 6 ---
+    function buildBai6() {
+      const b6Shots = [
+        {
+          id: "b6_1",
+          caption: "1. ChatGPT – Prompt 1: Xây dựng dàn ý thuyết trình 5 phần",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp Prompt 1 trên ChatGPT đóng vai trợ lý học tập đề xuất dàn ý 5 phần về 'Sử dụng AI có trách nhiệm trong học tập' (không tự tạo số liệu/nguồn)."
+        },
+        {
+          id: "b6_2",
+          caption: "2. ChatGPT – Prompt 2: Phân tích 3 vấn đề đạo đức khi dùng AI",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp Prompt 2 trên ChatGPT phân tích 3 vấn đề đạo đức (gian lận học thuật, quyền sở hữu trí tuệ, sự phụ thuộc vào AI) kèm biểu hiện, hậu quả và ví dụ."
+        },
+        {
+          id: "b6_3",
+          caption: "3. ChatGPT – Prompt 3: Đánh giá bản thảo theo 5 tiêu chí",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp Prompt 3 và bảng ChatGPT đánh giá bản thảo thuyết trình theo 5 tiêu chí (tính chính xác, logic, học thuật, kiểm chứng, tính độc lập) mà không viết thay."
+        },
+        {
+          id: "b6_4",
+          caption: "4. Infographic: Sử dụng AI có trách nhiệm trong học thuật",
+          note: "Ghi chú ảnh cần chèn: Ảnh chụp sản phẩm Infographic tổng kết 'SỬ DỤNG AI CÓ TRÁCH NHIỆM TRONG HỌC THUẬT' (AI được dùng để làm gì – 5 nguyên tắc cốt lõi – Không nên)."
+        }
+      ];
+
+      const principles = [
+        { n: "01", t: "AI hỗ trợ, không làm thay", d: "Chỉ dùng AI gợi ý, giải thích, rà soát; không giao toàn bộ nhiệm vụ học thuật." },
+        { n: "02", t: "Kiểm chứng trước khi dùng", d: "Đối chiếu dữ kiện, số liệu và trích dẫn với tài liệu gốc đáng tin cậy." },
+        { n: "03", t: "Minh bạch mức độ sử dụng", d: "Ghi lại công cụ, mục đích, prompt và khai báo theo quy định học phần." },
+        { n: "04", t: "Tôn trọng sở hữu trí tuệ", d: "Không sao chép ý tưởng, văn bản, hình ảnh mà không ghi nguồn rõ ràng." },
+        { n: "05", t: "Bảo vệ dữ liệu cá nhân", d: "Không nhập thông tin định danh, tài liệu mật hoặc dữ liệu chưa được phép." },
+        { n: "06", t: "Duy trì tư duy độc lập", d: "Tự hình thành quan điểm trước; dùng AI để phản biện và mở rộng góc nhìn." },
+        { n: "07", t: "Chịu trách nhiệm cuối cùng", d: "Đọc, chỉnh sửa, xác nhận toàn bộ nội dung và sẵn sàng giải trình." }
+      ];
+
+      return `
+        <!-- Policy Comparison Table -->
+        <div>
+          <h4 class="font-bold text-navy dark:text-white mb-3 flex items-center gap-2">
+            <i data-lucide="scale" class="w-4 h-4 text-emerald-600"></i> So sánh chính sách sử dụng AI: UEH vs. Đại học Hoa Sen
+          </h4>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-100 dark:bg-slate-800">
+                <tr>
+                  <th class="px-3.5 py-2.5 font-semibold">Tiêu chí</th>
+                  <th class="px-3.5 py-2.5 font-semibold text-academic dark:text-blue-400">UEH</th>
+                  <th class="px-3.5 py-2.5 font-semibold text-teal-600 dark:text-teal-400">Đại học Hoa Sen</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr><td class="px-3.5 py-2 font-medium">Văn bản</td><td class="px-3.5 py-2">QĐ 4002/QĐ-ĐHKT-NCPTGKTC (18/12/2025)</td><td class="px-3.5 py-2">QĐ 1921/QĐ-ĐHHS (31/7/2024)</td></tr>
+                <tr><td class="px-3.5 py-2 font-medium">Cách tiếp cận</td><td class="px-3.5 py-2">Quy định riêng, phân biệt AI hỗ trợ và AI tạo sinh</td><td class="px-3.5 py-2">Lồng ghép trong quy định liêm chính học thuật</td></tr>
+                <tr><td class="px-3.5 py-2 font-medium">Điều kiện sử dụng</td><td class="px-3.5 py-2">Có trách nhiệm, minh bạch, không thay thế tác giả</td><td class="px-3.5 py-2">Cần được giảng viên cho phép; không dùng để hoàn thành cơ bản bài tập</td></tr>
+                <tr><td class="px-3.5 py-2 font-medium">Khai báo</td><td class="px-3.5 py-2">Nêu công cụ, mục đích và phần nội dung AI hỗ trợ</td><td class="px-3.5 py-2">Khai báo và thừa nhận hỗ trợ AI tạo sinh trong báo cáo</td></tr>
+                <tr><td class="px-3.5 py-2 font-medium">Vai trò giảng viên</td><td class="px-3.5 py-2">Đánh giá toàn diện theo bối cảnh, không chỉ dựa vào phần mềm phát hiện AI</td><td class="px-3.5 py-2">Quy định cụ thể phạm vi cho phép/cấm trong học phần</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4 Original Screenshot Evidence Cards -->
+        <div>
+          <h4 class="font-bold text-navy dark:text-white mb-3 flex items-center gap-2">
+            <i data-lucide="images" class="w-4 h-4 text-emerald-600"></i> Minh chứng ảnh chụp màn hình gốc (3 Prompt thực hành & Infographic)
+          </h4>
+          ${renderBulkUploadBar(b6Shots.map(s => s.id), 'Bài 6')}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${b6Shots.map(s => renderScreenshotSlot(s.id, s.caption, s.note)).join('')}
+          </div>
+        </div>
+
+        <!-- Acceptable Support vs Academic Dishonesty -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
+            <h5 class="font-bold text-emerald-700 dark:text-emerald-300 mb-2">✓ Hỗ trợ hợp lý</h5>
+            <ul class="space-y-1.5 text-slate-700 dark:text-slate-300">
+              <li>• Nhờ AI giải thích khái niệm rồi tự diễn đạt lại bằng hiểu biết cá nhân.</li>
+              <li>• Dùng AI gợi ý dàn ý, sau đó tự nghiên cứu và viết nội dung.</li>
+              <li>• Khai báo công cụ và phạm vi hỗ trợ minh bạch theo yêu cầu.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60">
+            <h5 class="font-bold text-rose-700 dark:text-rose-300 mb-2">✕ Nguy cơ gian lận học thuật</h5>
+            <ul class="space-y-1.5 text-slate-700 dark:text-slate-300">
+              <li>• Sao chép nguyên văn câu trả lời của AI và nhận là bài tự làm.</li>
+              <li>• Dùng AI làm thay phần lớn bài tập/bài thi khi không được phép.</li>
+              <li>• Che giấu việc sử dụng AI hoặc tạo số liệu, tài liệu tham khảo giả.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 7 Personal Principles -->
+        <div>
+          <h4 class="font-bold text-navy dark:text-white mb-3 flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i> Bộ 7 Nguyên tắc cá nhân sử dụng AI có trách nhiệm
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${principles.map(p => `
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${p.n}</span>
+                <p class="font-bold text-xs sm:text-sm text-navy dark:text-white mt-0.5">${p.t}</p>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">${p.d}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Summary Infographic Banner + AI Disclosure -->
+        <div class="rounded-2xl bg-gradient-to-r from-navy via-blue-900 to-teal-900 text-white p-5 text-center">
+          <p class="text-[11px] uppercase tracking-widest text-teal-300 font-bold">Thông điệp cốt lõi (UNESCO 2023 • Lấy con người làm trung tâm)</p>
+          <p class="text-sm sm:text-lg font-extrabold mt-1">HIỂU AI – KIỂM CHỨNG – MINH BẠCH – CHỊU TRÁCH NHIỆM</p>
+        </div>
+
+        <div class="rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-4 text-xs sm:text-sm">
+          <p class="font-bold text-amber-800 dark:text-amber-300 mb-1 flex items-center gap-1.5">
+            <i data-lucide="file-signature" class="w-4 h-4"></i> Tuyên bố sử dụng AI (AI Disclosure)
+          </p>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+            Trong quá trình xây dựng báo cáo, mình sử dụng ChatGPT (OpenAI) để gợi ý dàn ý 5 phần, hệ thống hóa luận điểm đạo đức và rà soát tính logic theo 5 tiêu chí. Toàn bộ nội dung chính sách UEH và Đại học Hoa Sen đã được đối chiếu với văn bản chính thức, chọn lọc, chỉnh sửa độc lập và chịu hoàn toàn trách nhiệm về sản phẩm cuối cùng.
+          </p>
+        </div>
+      `;
+    }
+
+    // =========================================
+    // 4. MODAL CONTROLS
+    // =========================================
+    function openProjectModal(id) {
+      currentProjectId = id;
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      renderModalContent();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function navigateProject(dir) {
+      let next = currentProjectId + dir;
+      if (next < 1) next = 6;
+      if (next > 6) next = 1;
+      currentProjectId = next;
+      renderModalContent();
+    }
+
+    function renderModalContent() {
+      const proj = projects.find(p => p.id === currentProjectId);
+      document.getElementById('modalBadge').textContent = proj.code;
+      document.getElementById('modalTitle').textContent = proj.title;
+      document.getElementById('modalCounter').textContent = `Bài ${currentProjectId} / 6`;
+
+      // Render quick tabs
+      document.getElementById('modalTabs').innerHTML = projects.map(p => `
+        <button onclick="openProjectModal(${p.id})" class="px-4 py-2 rounded-xl text-sm font-extrabold tracking-wide whitespace-nowrap transition-all ${p.id === currentProjectId ? 'bg-gradient-to-r from-blue-600 to-teal-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+          Bài ${p.id}
+        </button>
+      `).join('');
+
+      const body = document.getElementById('modalBody');
+      body.innerHTML = getProjectHTML(currentProjectId);
+      body.scrollTop = 0;
+
+      // Initialize interactive sub-widgets if applicable
+      if (currentProjectId === 2) {
+        currentTrustFilter = 'ALL';
+        filterAcademicSources();
+      }
+      if (currentProjectId === 3) {
+        renderPromptTaskContent();
+      }
+
+      lucide.createIcons();
+    }
+
+    // Close modal on backdrop click or Escape key
+    const projectModalEl = document.getElementById('projectModal');
+    if (projectModalEl) {
+      projectModalEl.addEventListener('click', (e) => {
+        if (e.target.id === 'projectModal') closeProjectModal();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const lb = document.getElementById('lightboxModal');
+        if (lb && !lb.classList.contains('hidden')) {
+          closeLightbox();
+        } else {
+          closeProjectModal();
+        }
+      }
+    });
+
+    // =========================================
+    // 5. MULTI-PAGE ROUTER & THEME TOGGLE
+    // =========================================
+    const validPages = ['home', 'projects', 'summary'];
+
+    function switchPage(pageId, updateHash = true) {
+      if (pageId === 'about' || !validPages.includes(pageId)) pageId = 'home';
+
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.remove('active-page');
+      });
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.add('active-page');
+      }
+
+      // Highlight active nav buttons (desktop & mobile)
+      document.querySelectorAll('.nav-page-btn').forEach(btn => {
+        if (btn.dataset.page === pageId) {
+          btn.classList.add('bg-blue-50', 'dark:bg-blue-950/70', 'text-academic', 'dark:text-blue-300');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100');
+        } else {
+          btn.classList.remove('bg-blue-50', 'dark:bg-blue-950/70', 'text-academic', 'dark:text-blue-300');
+          btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800/70');
+        }
+      });
+
+      // Close mobile menu if open
+      const mMenu = document.getElementById('mobileMenu');
+      if (mMenu) mMenu.classList.add('hidden');
+
+      if (updateHash) {
+        history.replaceState(null, '', `#${pageId}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('theme') === 'dark') {
+      htmlEl.classList.add('dark');
+    }
+    const themeToggleEl = document.getElementById('themeToggle');
+    if (themeToggleEl) {
+      themeToggleEl.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+    }
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // =========================================
+    // 6. SCROLL PROGRESS, BACK TO TOP & REVEAL
+    // =========================================
+    const scrollProgress = document.getElementById('scrollProgress');
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      if (scrollProgress) scrollProgress.style.width = `${percent}%`;
+
+      if (backToTop) {
+        if (scrollTop > 350) {
+          backToTop.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+        } else {
+          backToTop.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+        }
+      }
+    });
+
+    if (backToTop) {
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // =========================================
+    // 7. TYPING EFFECT IN HERO
+    // =========================================
+    const phrases = [
+      "Ngôn ngữ Anh • Tư duy số • AI có trách nhiệm",
+      "Quản lý dữ liệu • Học thuật chuẩn Harvard • Sáng tạo số",
+      "Hiểu AI – Kiểm chứng – Minh bạch – Chịu trách nhiệm"
+    ];
+    let phraseIdx = 0, charIdx = 0, isDeleting = false;
+
+    function typeLoop() {
+      const el = document.getElementById('typingText');
+      if (!el) return;
+      const current = phrases[phraseIdx];
+      el.textContent = isDeleting ? current.substring(0, charIdx--) : current.substring(0, charIdx++);
+
+      let delay = isDeleting ? 35 : 60;
+      if (!isDeleting && charIdx === current.length + 1) {
+        delay = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        delay = 400;
+      }
+      setTimeout(typeLoop, delay);
+    }
+
+    // =========================================
+    // 8. INIT ON LOAD
+    // =========================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadAllScreenshots();
+      renderProjectCards();
+      const initialHash = window.location.hash.replace('#', '');
+      switchPage(validPages.includes(initialHash) ? initialHash : 'home', false);
+      initScrollReveal();
+      typeLoop();
+      lucide.createIcons();
+    });
+
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash.replace('#', '');
+      if (validPages.includes(h)) switchPage(h, false);
+    });
+  </script>
+</body>
+</html>
